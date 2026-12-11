@@ -1,0 +1,444 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Core Security & Validation Primitives
+    // ---------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'adityabartwal1204@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isMemberOwner(data) {
+      return isVerifiedUser() && (
+        data.authUid == request.auth.uid ||
+        data.email == request.auth.token.email
+      );
+    }
+
+    function isDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // ---------------------------------------------------------
+    // Entity Validation Blueprints
+    // ---------------------------------------------------------
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'name', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'name', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPlan(data) {
+      return data.keys().hasAll(['slug', 'name', 'tagline', 'price', 'currency', 'durationDays', 'durationLabel', 'facilities', 'featured', 'updatedAt']) &&
+        data.keys().hasOnly(['slug', 'name', 'tagline', 'price', 'currency', 'durationDays', 'durationLabel', 'facilities', 'featured', 'updatedAt']) &&
+        data.slug in ['monthly', 'quarterly', 'half_yearly', 'annual'] &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.tagline is string && data.tagline.size() <= 160 &&
+        data.price is number && data.price >= 0 && data.price <= 10000000 &&
+        data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 8 &&
+        data.durationDays is number && data.durationDays >= 1 && data.durationDays <= 1825 &&
+        data.durationLabel is string && data.durationLabel.size() >= 1 && data.durationLabel.size() <= 40 &&
+        data.facilities is list && data.facilities.size() > 0 && data.facilities.size() <= 12 &&
+        data.facilities[0] is string && data.facilities[0].size() <= 120 &&
+        data.featured is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMember(data) {
+      return data.keys().hasAll([
+          'authUid', 'fullName', 'email', 'phone', 'gender', 'address',
+          'emergencyContact', 'goal', 'photoUrl', 'planId', 'planName',
+          'startDate', 'expiryDate', 'enrollmentState', 'assignedWorkoutId',
+          'assignedDietId', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authUid', 'fullName', 'email', 'phone', 'gender', 'address',
+          'emergencyContact', 'goal', 'photoUrl', 'planId', 'planName',
+          'startDate', 'expiryDate', 'enrollmentState', 'assignedWorkoutId',
+          'assignedDietId', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.authUid is string && data.authUid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 24 &&
+        data.gender in ['Female', 'Male', 'Non-binary', 'Prefer not to say'] &&
+        data.address is string && data.address.size() <= 240 &&
+        data.emergencyContact is string && data.emergencyContact.size() <= 120 &&
+        data.goal is string && data.goal.size() <= 160 &&
+        data.photoUrl is string && data.photoUrl.size() <= 500 &&
+        data.planId is string && data.planId.size() <= 128 &&
+        data.planName is string && data.planName.size() <= 80 &&
+        isDateString(data.startDate) &&
+        isDateString(data.expiryDate) &&
+        data.enrollmentState in ['approved', 'pending'] &&
+        data.assignedWorkoutId is string && data.assignedWorkoutId.size() <= 128 &&
+        data.assignedDietId is string && data.assignedDietId.size() <= 128 &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAvatar(data) {
+      return data.keys().hasAll(['memberId', 'ownerUid', 'dataUrl', 'updatedAt']) &&
+        data.keys().hasOnly(['memberId', 'ownerUid', 'dataUrl', 'updatedAt']) &&
+        isValidId(data.memberId) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.dataUrl is string && data.dataUrl.size() <= 120000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll([
+          'memberId', 'memberName', 'memberPhone', 'memberUid', 'memberEmail',
+          'planId', 'planName', 'amount', 'currency', 'method', 'status',
+          'paidAt', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'memberId', 'memberName', 'memberPhone', 'memberUid', 'memberEmail',
+          'planId', 'planName', 'amount', 'currency', 'method', 'status',
+          'paidAt', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.memberId) &&
+        data.memberName is string && data.memberName.size() >= 1 && data.memberName.size() <= 120 &&
+        data.memberPhone is string && data.memberPhone.size() <= 24 &&
+        data.memberUid is string && data.memberUid.size() <= 128 &&
+        data.memberEmail is string && data.memberEmail.size() <= 160 &&
+        data.planId is string && data.planId.size() <= 128 &&
+        data.planName is string && data.planName.size() <= 80 &&
+        data.amount is number && data.amount >= 0 && data.amount <= 10000000 &&
+        data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 8 &&
+        data.method in ['UPI', 'Card', 'Bank Transfer', 'Cash'] &&
+        data.status in ['paid', 'pending', 'overdue', 'refunded'] &&
+        isDateString(data.paidAt) &&
+        data.notes is string && data.notes.size() <= 300 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAttendance(data) {
+      return data.keys().hasAll([
+          'memberId', 'memberName', 'memberPhone', 'memberUid', 'memberEmail',
+          'membershipStatusAtEntry', 'dateKey', 'isCheckedIn', 'checkInTime',
+          'checkOutTime', 'verifiedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'memberId', 'memberName', 'memberPhone', 'memberUid', 'memberEmail',
+          'membershipStatusAtEntry', 'dateKey', 'isCheckedIn', 'checkInTime',
+          'checkOutTime', 'verifiedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.memberId) &&
+        data.memberName is string && data.memberName.size() >= 1 && data.memberName.size() <= 120 &&
+        data.memberPhone is string && data.memberPhone.size() <= 24 &&
+        data.memberUid is string && data.memberUid.size() <= 128 &&
+        data.memberEmail is string && data.memberEmail.size() <= 160 &&
+        data.membershipStatusAtEntry in ['Active', 'Expiring Soon', 'Expired'] &&
+        isDateString(data.dateKey) &&
+        data.isCheckedIn is bool &&
+        data.checkInTime is timestamp &&
+        data.checkOutTime is string && data.checkOutTime.size() <= 40 &&
+        data.verifiedBy is string && data.verifiedBy.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkoutPlan(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'durationWeeks', 'sessionsPerWeek',
+          'description', 'scheduleSummary', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'category', 'durationWeeks', 'sessionsPerWeek',
+          'description', 'scheduleSummary', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.category in ['Beginner', 'Intermediate', 'Advanced', 'Weight Loss', 'Muscle Building', 'Strength Training'] &&
+        data.durationWeeks is number && data.durationWeeks >= 1 && data.durationWeeks <= 52 &&
+        data.sessionsPerWeek is number && data.sessionsPerWeek >= 1 && data.sessionsPerWeek <= 7 &&
+        data.description is string && data.description.size() <= 400 &&
+        data.scheduleSummary is string && data.scheduleSummary.size() <= 1500 &&
+        data.createdBy is string && data.createdBy.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDietPlan(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'dailyCalories', 'proteinGrams', 'carbsGrams',
+          'fatsGrams', 'description', 'mealPlanSummary', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'category', 'dailyCalories', 'proteinGrams', 'carbsGrams',
+          'fatsGrams', 'description', 'mealPlanSummary', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.category in ['Weight Gain', 'Weight Loss', 'Muscle Building', 'Balanced Nutrition'] &&
+        data.dailyCalories is number && data.dailyCalories >= 800 && data.dailyCalories <= 8000 &&
+        data.proteinGrams is number && data.proteinGrams >= 20 && data.proteinGrams <= 500 &&
+        data.carbsGrams is number && data.carbsGrams >= 10 && data.carbsGrams <= 1000 &&
+        data.fatsGrams is number && data.fatsGrams >= 10 && data.fatsGrams <= 400 &&
+        data.description is string && data.description.size() <= 400 &&
+        data.mealPlanSummary is string && data.mealPlanSummary.size() <= 1500 &&
+        data.createdBy is string && data.createdBy.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'phone', 'interest', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'email', 'phone', 'interest', 'message', 'status', 'createdAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 24 &&
+        data.interest is string && data.interest.size() >= 1 && data.interest.size() <= 80 &&
+        data.message is string && data.message.size() >= 2 && data.message.size() <= 1000 &&
+        data.status in ['new', 'contacted', 'archived'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSetting(data) {
+      return data.keys().hasAll(['initialized', 'updatedAt']) &&
+        data.keys().hasOnly(['initialized', 'updatedAt']) &&
+        data.initialized is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---------------------------------------------------------
+    // Connection Probe Document
+    // ---------------------------------------------------------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // ---------------------------------------------------------
+    // Admins Collection
+    // ---------------------------------------------------------
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isAdmin() || (isVerifiedUser() && request.auth.uid == userId));
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(userId) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && isAdmin() && userId != request.auth.uid;
+    }
+
+    // ---------------------------------------------------------
+    // Membership Plans Catalog (Public Read, Admin Write)
+    // ---------------------------------------------------------
+    match /plans/{planId} {
+      allow get: if isValidId(planId);
+      allow list: if true;
+      allow create: if isValidId(planId) && isAdmin() && isValidPlan(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(planId) && isAdmin() && isValidPlan(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tagline', 'price', 'currency', 'durationDays', 'durationLabel', 'facilities', 'featured', 'updatedAt']);
+      allow delete: if isValidId(planId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Members Collection (Strict PII Isolation)
+    // ---------------------------------------------------------
+    match /members/{memberId} {
+      allow get: if isValidId(memberId) && (isAdmin() || isMemberOwner(existing()));
+      allow list: if isAdmin() || isMemberOwner(existing());
+      allow create: if isValidId(memberId) && isVerifiedUser() && isValidMember(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            memberId == request.auth.uid &&
+            incoming().authUid == request.auth.uid &&
+            incoming().email == request.auth.token.email &&
+            incoming().enrollmentState == 'pending' &&
+            incoming().assignedWorkoutId == '' &&
+            incoming().assignedDietId == ''
+          )
+        );
+      allow update: if isValidId(memberId) && isVerifiedUser() && isValidMember(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            isMemberOwner(existing()) &&
+            incoming().authUid == request.auth.uid &&
+            (
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'address', 'emergencyContact', 'goal', 'photoUrl', 'updatedAt'])
+              ) ||
+              (
+                existing().authUid == '' &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['authUid', 'fullName', 'phone', 'address', 'emergencyContact', 'goal', 'photoUrl', 'updatedAt'])
+              )
+            )
+          )
+        );
+      allow delete: if isValidId(memberId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Member Avatars (Isolated Sub-resource)
+    // ---------------------------------------------------------
+    match /memberAvatars/{memberId} {
+      allow get: if isValidId(memberId) && (
+        isAdmin() ||
+        (isVerifiedUser() && (
+          existing().ownerUid == request.auth.uid ||
+          (exists(/databases/$(database)/documents/members/$(memberId)) &&
+            isMemberOwner(get(/databases/$(database)/documents/members/$(memberId)).data))
+        ))
+      );
+      allow list: if isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(memberId) && isVerifiedUser() && isValidAvatar(incoming()) &&
+        incoming().memberId == memberId &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/members/$(memberId)) && (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid &&
+            isMemberOwner(get(/databases/$(database)/documents/members/$(memberId)).data)
+          )
+        );
+      allow update: if isValidId(memberId) && isVerifiedUser() && isValidAvatar(incoming()) &&
+        incoming().memberId == existing().memberId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['ownerUid', 'dataUrl', 'updatedAt']) && (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid &&
+            exists(/databases/$(database)/documents/members/$(memberId)) &&
+            isMemberOwner(get(/databases/$(database)/documents/members/$(memberId)).data)
+          )
+        );
+      allow delete: if isValidId(memberId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Payments Ledger
+    // ---------------------------------------------------------
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (isAdmin() || (isVerifiedUser() && (existing().memberUid == request.auth.uid || existing().memberEmail == request.auth.token.email)));
+      allow list: if isAdmin() || (isVerifiedUser() && (existing().memberUid == request.auth.uid || existing().memberEmail == request.auth.token.email));
+      allow create: if isValidId(paymentId) && isVerifiedUser() && isValidPayment(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/members/$(incoming().memberId)) && (
+          isAdmin() ||
+          (
+            incoming().memberUid == request.auth.uid &&
+            incoming().memberEmail == request.auth.token.email &&
+            incoming().status == 'pending'
+          )
+        );
+      allow update: if isValidId(paymentId) && isAdmin() && isValidPayment(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'method', 'amount', 'paidAt', 'notes', 'planId', 'planName', 'memberUid', 'updatedAt']);
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Attendance Records
+    // ---------------------------------------------------------
+    match /attendance/{attendanceId} {
+      allow get: if isValidId(attendanceId) && (isAdmin() || (isVerifiedUser() && (existing().memberUid == request.auth.uid || existing().memberEmail == request.auth.token.email)));
+      allow list: if isAdmin() || (isVerifiedUser() && (existing().memberUid == request.auth.uid || existing().memberEmail == request.auth.token.email));
+      allow create: if isValidId(attendanceId) && isAdmin() && isValidAttendance(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().checkInTime == request.time &&
+        exists(/databases/$(database)/documents/members/$(incoming().memberId));
+      allow update: if isValidId(attendanceId) && isAdmin() && isValidAttendance(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().checkInTime == existing().checkInTime &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['isCheckedIn', 'checkOutTime', 'updatedAt']);
+      allow delete: if isValidId(attendanceId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Workout & Diet Templates
+    // ---------------------------------------------------------
+    match /workoutPlans/{planId} {
+      allow get: if isValidId(planId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isValidId(planId) && isAdmin() && isValidWorkoutPlan(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(planId) && isAdmin() && isValidWorkoutPlan(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'durationWeeks', 'sessionsPerWeek', 'description', 'scheduleSummary', 'updatedAt']);
+      allow delete: if isValidId(planId) && isAdmin();
+    }
+
+    match /dietPlans/{planId} {
+      allow get: if isValidId(planId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isValidId(planId) && isAdmin() && isValidDietPlan(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(planId) && isAdmin() && isValidDietPlan(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'dailyCalories', 'proteinGrams', 'carbsGrams', 'fatsGrams', 'description', 'mealPlanSummary', 'updatedAt']);
+      allow delete: if isValidId(planId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Contact Inquiries (Public Create, Admin Read/Update)
+    // ---------------------------------------------------------
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) && isValidInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(inquiryId) && isAdmin() && isValidInquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // Studio Settings Sentinel
+    // ---------------------------------------------------------
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) && isAdmin() && isValidSetting(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && isAdmin() && isValidSetting(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['initialized', 'updatedAt']);
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Studio administrator authorized to manage members, plans, payments, attendance, and workout/diet programs.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "createdAt"]
+    },
+    "MembershipPlan": {
+      "title": "MembershipPlan",
+      "description": "Configurable studio membership tier with price, duration, and included facilities.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "enum": ["monthly", "quarterly", "half_yearly", "annual"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "durationDays": { "type": "number" },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "facilities": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "tagline", "price", "currency", "durationDays", "durationLabel", "facilities", "featured", "updatedAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Registered gym member profile, membership dates, and assigned workout/diet plan IDs.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Non-binary", "Prefer not to say"] },
+        "address": { "type": "string", "maxLength": 240 },
+        "emergencyContact": { "type": "string", "maxLength": 120 },
+        "goal": { "type": "string", "maxLength": 160 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "planName": { "type": "string", "maxLength": 80 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "expiryDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "enrollmentState": { "type": "string", "enum": ["approved", "pending"] },
+        "assignedWorkoutId": { "type": "string", "maxLength": 128 },
+        "assignedDietId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "fullName", "email", "phone", "gender", "address", "emergencyContact", "goal", "photoUrl", "planId", "planName", "startDate", "expiryDate", "enrollmentState", "assignedWorkoutId", "assignedDietId", "notes", "createdAt", "updatedAt"]
+    },
+    "MemberAvatar": {
+      "title": "MemberAvatar",
+      "description": "Isolated compressed avatar payload for a member profile.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "dataUrl": { "type": "string", "maxLength": 120000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "ownerUid", "dataUrl", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Membership payment ledger entry.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "memberPhone": { "type": "string", "maxLength": 24 },
+        "memberUid": { "type": "string", "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "planName": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "method": { "type": "string", "enum": ["UPI", "Card", "Bank Transfer", "Cash"] },
+        "status": { "type": "string", "enum": ["paid", "pending", "overdue", "refunded"] },
+        "paidAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "memberName", "memberPhone", "memberUid", "memberEmail", "planId", "planName", "amount", "currency", "method", "status", "paidAt", "notes", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Gym entry and check-out record.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "memberPhone": { "type": "string", "maxLength": 24 },
+        "memberUid": { "type": "string", "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "membershipStatusAtEntry": { "type": "string", "enum": ["Active", "Expiring Soon", "Expired"] },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isCheckedIn": { "type": "boolean" },
+        "checkInTime": { "type": "string", "format": "date-time" },
+        "checkOutTime": { "type": "string", "maxLength": 40 },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "memberName", "memberPhone", "memberUid", "memberEmail", "membershipStatusAtEntry", "dateKey", "isCheckedIn", "checkInTime", "checkOutTime", "verifiedBy", "createdAt", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Structured training program template assignable to members.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Weight Loss", "Muscle Building", "Strength Training"] },
+        "durationWeeks": { "type": "number" },
+        "sessionsPerWeek": { "type": "number" },
+        "description": { "type": "string", "maxLength": 400 },
+        "scheduleSummary": { "type": "string", "maxLength": 1500 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "durationWeeks", "sessionsPerWeek", "description", "scheduleSummary", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DietPlan": {
+      "title": "DietPlan",
+      "description": "Structured nutrition protocol assignable to members.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Weight Gain", "Weight Loss", "Muscle Building", "Balanced Nutrition"] },
+        "dailyCalories": { "type": "number" },
+        "proteinGrams": { "type": "number" },
+        "carbsGrams": { "type": "number" },
+        "fatsGrams": { "type": "number" },
+        "description": { "type": "string", "maxLength": 400 },
+        "mealPlanSummary": { "type": "string", "maxLength": 1500 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "dailyCalories", "proteinGrams", "carbsGrams", "fatsGrams", "description", "mealPlanSummary", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Contact form inquiry from prospective members.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "interest": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "interest", "message", "status", "createdAt"]
+    },
+    "StudioSetting": {
+      "title": "StudioSetting",
+      "description": "Admin-managed studio initialization sentinel and settings.",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initialized", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized studio admin accounts."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/MembershipPlan" },
+      "description": "Publicly readable membership plans editable by admins."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Member profiles, membership dates, and plan assignments."
+    },
+    "/memberAvatars/{memberId}": {
+      "schema": { "$ref": "#/entities/MemberAvatar" },
+      "description": "Isolated compressed member portrait data."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Membership payment records."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Daily check-in and check-out logs."
+    },
+    "/workoutPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "Workout program templates."
+    },
+    "/dietPlans/{planId}": {
+      "schema": { "$ref": "#/entities/DietPlan" },
+      "description": "Nutrition protocol templates."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Public contact form inquiries readable only by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StudioSetting" },
+      "description": "Studio configuration and initialization flags."
+    }
+  }
+}

@@ -1,0 +1,3976 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUDIO SHAKTI — Premium Fitness Club &amp; Wellness Sanctuary</title>
+    <meta
+      name="description"
+      content="STUDIO SHAKTI – Luxury wellness and fitness club in Lodhi Estate, New Delhi. Strength Within. Power Beyond."
+    />
+    <meta property="og:title" content="STUDIO SHAKTI — Premium Fitness Club" />
+    <meta
+      property="og:description"
+      content="Strength Within. Power Beyond. Calibrated strength suites, personal coaching, nutrition protocols, and restorative architecture."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sage: #a3b18a;
+        --cream: #f5f1e8;
+        --beige: #dad7cd;
+        --forest: #344e41;
+        --forest-hover: #28352b;
+        --white: #ffffff;
+        --olive: #28352b;
+        --muted: #5a655c;
+        --hairline: #dad7cd;
+        --paper: #f5f1e8;
+        --backdrop: #c7c3b7;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+        --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--backdrop);
+        color: var(--olive);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        border-radius: 0;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--forest);
+        outline-offset: 2px;
+      }
+
+      /* Warm Cream Framed Sheet */
+      .sheet {
+        max-width: 1480px;
+        margin: 0 auto;
+        background: var(--paper);
+        padding: 6px;
+        overflow-x: clip;
+      }
+
+      /* ---------------------------------------------------------
+         1. Hero with WebGL Torn-Paper Canvas
+         --------------------------------------------------------- */
+      .hero {
+        position: relative;
+        height: clamp(500px, 52vw, calc(100svh - 12px));
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--olive);
+        background-image: url("/src/assets/images/about_shakti_courtyard_1797008727253.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(40, 53, 43, 0.78) 0%,
+          rgba(40, 53, 43, 0.22) 38%,
+          rgba(40, 53, 43, 0.14) 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .tear-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: crosshair;
+        touch-action: pan-y;
+        z-index: 1;
+      }
+
+      .tear-canvas.is-free-drag {
+        touch-action: none;
+      }
+
+      .touch-ripple-layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .touch-ripple {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        margin-top: -12px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(245, 241, 232, 0.85);
+        background: radial-gradient(circle, rgba(163, 177, 138, 0.28) 0%, transparent 70%);
+        pointer-events: none;
+        animation: touchRipple 0.72s var(--ease) forwards;
+      }
+
+      @keyframes touchRipple {
+        from {
+          transform: scale(0.4);
+          opacity: 0.95;
+        }
+        to {
+          transform: scale(4.2);
+          opacity: 0;
+        }
+      }
+
+      .tear-mode-btn {
+        position: absolute;
+        right: 16px;
+        bottom: 14px;
+        z-index: 11;
+        height: 32px;
+        padding: 0 12px;
+        background: rgba(40, 53, 43, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(245, 241, 232, 0.35);
+        color: var(--cream);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+      }
+
+      .tear-mode-btn:hover,
+      .tear-mode-btn[aria-pressed="true"] {
+        background: var(--forest);
+        border-color: var(--sage);
+        color: var(--white);
+      }
+
+      .night-band .tear-mode-btn {
+        top: 16px;
+        bottom: auto;
+      }
+
+      .hero-nav {
+        position: absolute;
+        top: 16px;
+        left: 14px;
+        right: 14px;
+        z-index: 12;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .brand-box {
+        pointer-events: auto;
+        width: min(344px, 60vw);
+        height: 52px;
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3px 3px 3px 16px;
+        border: 1px solid rgba(218, 215, 205, 0.7);
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .brand-glyph {
+        width: 20px;
+        height: 20px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: var(--olive);
+        text-transform: uppercase;
+      }
+
+      .menu-btn {
+        width: 46px;
+        height: 44px;
+        background: var(--forest);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        transition: background-color 0.25s var(--ease);
+        flex-shrink: 0;
+      }
+
+      .menu-btn:hover {
+        background: var(--forest-hover);
+      }
+
+      .menu-line {
+        width: 18px;
+        height: 1.5px;
+        background: var(--cream);
+        transition: transform 0.28s var(--ease);
+      }
+
+      .menu-btn:hover .menu-line--top {
+        transform: translateY(-2px);
+      }
+
+      .menu-btn:hover .menu-line--bot {
+        transform: translateY(2px);
+      }
+
+      .menu-btn[aria-expanded="true"] .menu-line--top {
+        transform: translateY(3.25px) rotate(45deg);
+      }
+
+      .menu-btn[aria-expanded="true"] .menu-line--bot {
+        transform: translateY(-3.25px) rotate(-45deg);
+      }
+
+      .nav-dropdown {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        width: min(344px, 60vw);
+        background: var(--white);
+        border: 1px solid var(--hairline);
+        padding: 8px;
+        display: none;
+        flex-direction: column;
+        pointer-events: auto;
+        box-shadow: 0 18px 40px rgba(40, 53, 43, 0.18);
+      }
+
+      .nav-dropdown.is-open {
+        display: flex;
+      }
+
+      .nav-dropdown a,
+      .nav-dropdown button {
+        text-align: left;
+        padding: 11px 12px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--olive);
+        transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .nav-dropdown a:hover,
+      .nav-dropdown button:hover {
+        background: var(--cream);
+        color: var(--forest);
+      }
+
+      .nav-actions {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-ghost-link {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--white);
+        text-shadow: 0 1px 12px rgba(40, 53, 43, 0.55);
+        white-space: nowrap;
+        transition: opacity 0.2s var(--ease);
+      }
+
+      .nav-ghost-link:hover {
+        opacity: 0.82;
+      }
+
+      .cta-primary {
+        height: 52px;
+        padding: 0 30px;
+        background: var(--forest);
+        color: var(--cream);
+        font-size: 15px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .cta-primary:hover {
+        background: var(--forest-hover);
+      }
+
+      .cta-secondary {
+        height: 52px;
+        padding: 0 28px;
+        background: rgba(245, 241, 232, 0.16);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(245, 241, 232, 0.45);
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+      }
+
+      .cta-secondary:hover {
+        background: rgba(245, 241, 232, 0.28);
+        border-color: var(--cream);
+      }
+
+      .hero-content {
+        position: absolute;
+        left: clamp(16px, 3vw, 44px);
+        right: clamp(16px, 3vw, 44px);
+        bottom: clamp(44px, 5vw, 64px);
+        z-index: 8;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        pointer-events: none;
+      }
+
+      .hero-title-group {
+        max-width: 680px;
+      }
+
+      .hero-kicker {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sage);
+        text-shadow: 0 1px 10px rgba(40, 53, 43, 0.65);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-variation-settings: "opsz" 72;
+        font-size: clamp(44px, 5.4vw, 76px);
+        line-height: 0.94;
+        letter-spacing: -0.04em;
+        color: var(--white);
+        text-shadow: 0 2px 28px rgba(20, 26, 21, 0.55);
+      }
+
+      .hero-tagline {
+        margin: 12px 0 0;
+        font-size: clamp(16px, 1.35vw, 20px);
+        font-weight: 400;
+        color: var(--cream);
+        text-shadow: 0 1px 16px rgba(20, 26, 21, 0.6);
+      }
+
+      .hero-ctas {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        pointer-events: auto;
+        flex-shrink: 0;
+      }
+
+      .hero-hint {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 8;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cream);
+        pointer-events: none;
+        text-shadow: 0 1px 10px rgba(20, 26, 21, 0.55);
+        transition: opacity 0.55s var(--ease);
+        white-space: nowrap;
+      }
+
+      .hero-hint.is-hidden {
+        opacity: 0;
+      }
+
+      /* ---------------------------------------------------------
+         2. Intro & Disciplines Marquee
+         --------------------------------------------------------- */
+      .intro {
+        padding: clamp(54px, 6vw, 88px) 20px clamp(44px, 5vw, 72px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: var(--paper);
+      }
+
+      .social-proof {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 820px;
+        gap: 18px;
+        margin-bottom: clamp(28px, 3vw, 40px);
+      }
+
+      .hairline-fade {
+        flex: 1;
+        height: 1px;
+        min-width: 24px;
+      }
+
+      .hairline-fade--left {
+        background: linear-gradient(to right, transparent, var(--hairline));
+      }
+
+      .hairline-fade--right {
+        background: linear-gradient(to left, transparent, var(--hairline));
+      }
+
+      .proof-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .avatar-group {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--paper);
+        background-size: cover;
+        background-position: center;
+        margin-left: -6px;
+        transform: scale(0.55);
+        opacity: 0;
+        transition: transform 0.55s var(--ease), opacity 0.45s var(--ease);
+      }
+
+      .avatar:first-child {
+        margin-left: 0;
+      }
+
+      .avatar--1 {
+        background-image: url("/src/assets/images/trainer_coaching_session_1797008726917.jpg");
+        background-position: 38% 22%;
+        transition-delay: 0ms;
+      }
+      .avatar--2 {
+        background-image: url("/src/assets/images/equipment_strength_suite_1797008726973.jpg");
+        background-position: 48% 55%;
+        transition-delay: 80ms;
+      }
+      .avatar--3 {
+        background-image: url("/src/assets/images/about_shakti_courtyard_1797008727253.jpg");
+        background-position: 63% 64%;
+        transition-delay: 160ms;
+      }
+      .avatar--4 {
+        background-image: url("/src/assets/images/gallery_functional_atelier_1797008729096.jpg");
+        background-position: 54% 68%;
+        transition-delay: 240ms;
+      }
+
+      .social-proof.is-visible .avatar {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .proof-divider {
+        width: 1px;
+        height: 14px;
+        background: var(--hairline);
+      }
+
+      .proof-text {
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .intro-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-variation-settings: "opsz" 72;
+        font-size: clamp(40px, 4.7vw, 68px);
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        color: var(--olive);
+        text-wrap: balance;
+      }
+
+      .intro-sub {
+        margin: 22px 0 0;
+        max-width: 58ch;
+        font-size: 16.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .line-mask {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+        margin-bottom: -0.08em;
+      }
+
+      .line-inner {
+        display: block;
+        transform: translateY(108%);
+        transition: transform 1s var(--ease);
+      }
+
+      .line-mask--2 .line-inner {
+        transition-delay: 90ms;
+      }
+
+      .is-visible .line-inner {
+        transform: translateY(0);
+      }
+
+      /* Marquee Strip */
+      .logo-strip {
+        width: 100%;
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+        background: var(--white);
+        overflow: hidden;
+      }
+
+      .logo-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 30s linear infinite;
+      }
+
+      .logo-strip:hover .logo-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-33.333333%);
+        }
+      }
+
+      .logo-cell {
+        width: 230px;
+        height: 67px;
+        border-right: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        color: var(--muted);
+        transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+        flex-shrink: 0;
+        user-select: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .logo-cell:hover {
+        color: var(--forest);
+        background-color: var(--cream);
+      }
+
+      .logo-cell-serif {
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 400;
+      }
+
+      /* ---------------------------------------------------------
+         3. Interactive Club Tabs + Parallax & 3D Floating Chart
+         --------------------------------------------------------- */
+      .features {
+        background: var(--white);
+        padding: clamp(68px, 9.5vw, 136px) clamp(16px, 3vw, 48px) clamp(68px, 8vw, 116px);
+        display: grid;
+        grid-template-columns: 1fr 44%;
+        gap: clamp(32px, 4.5vw, 72px);
+        align-items: stretch;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .features-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+      }
+
+      .features.is-visible .reveal-item,
+      .section-block.is-visible .reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-item--1 { transition-delay: 0ms; }
+      .reveal-item--2 { transition-delay: 70ms; }
+      .reveal-item--3 { transition-delay: 140ms; }
+      .reveal-item--4 { transition-delay: 210ms; }
+      .reveal-item--5 { transition-delay: 280ms; }
+
+      .tab-bar {
+        position: relative;
+        width: 100%;
+        max-width: 580px;
+        height: 52px;
+        background: var(--forest);
+        padding: 6px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+      }
+
+      .tab-slab {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: calc((100% - 12px) / 4);
+        height: 40px;
+        background: var(--cream);
+        transition: transform 0.55s var(--ease);
+        pointer-events: none;
+      }
+
+      .tab-btn {
+        position: relative;
+        z-index: 2;
+        height: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.35s var(--ease);
+        white-space: nowrap;
+      }
+
+      .tab-btn.is-active {
+        color: var(--olive);
+      }
+
+      .tab-progress {
+        position: absolute;
+        bottom: 0;
+        left: 6px;
+        width: calc((100% - 12px) / 4);
+        height: 2px;
+        pointer-events: none;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .tab-progress-fill {
+        width: 100%;
+        height: 100%;
+        background: var(--sage);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
+      .tab-progress-fill.is-running {
+        animation: tabProgress 4.2s linear forwards;
+      }
+
+      .tab-bar:hover .tab-progress-fill.is-running {
+        animation-play-state: paused;
+      }
+
+      @keyframes tabProgress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      .feature-copy {
+        margin-top: clamp(30px, 4vw, 54px);
+        margin-bottom: clamp(32px, 4vw, 56px);
+        transition: filter 0.24s var(--ease), transform 0.24s var(--ease), opacity 0.24s var(--ease);
+      }
+
+      .feature-copy.is-swapping {
+        filter: blur(6px);
+        transform: translateY(14px);
+        opacity: 0;
+      }
+
+      .feature-heading {
+        margin: 0 0 18px;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-variation-settings: "opsz" 60;
+        font-size: clamp(34px, 3.6vw, 52px);
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+        max-width: 10.5em;
+        color: var(--olive);
+        text-wrap: balance;
+      }
+
+      .feature-desc {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 32em;
+      }
+
+      .feature-grid {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 34px;
+        max-width: 580px;
+      }
+
+      .feature-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        transition: filter 0.24s var(--ease), transform 0.24s var(--ease), opacity 0.24s var(--ease);
+      }
+
+      .feature-cell.is-swapping {
+        filter: blur(6px);
+        transform: translateY(14px);
+        opacity: 0;
+      }
+
+      .feature-icon {
+        width: 20px;
+        height: 20px;
+        color: var(--forest);
+        margin-bottom: 2px;
+      }
+
+      .feature-label {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--olive);
+        line-height: 1.25;
+      }
+
+      .feature-sub {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      /* Showcase Photo & Floating Frosted Chart Card */
+      .features-right {
+        position: relative;
+        min-height: clamp(360px, 38vw, 560px);
+        display: flex;
+      }
+
+      .statues-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: clamp(360px, 38vw, 560px);
+        overflow: hidden;
+        background: var(--beige);
+      }
+
+      .statues-img {
+        position: absolute;
+        inset: -14px;
+        width: calc(100% + 28px);
+        height: calc(100% + 28px);
+        object-fit: cover;
+        transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+        will-change: transform;
+      }
+
+      .chart-card {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 54%;
+        max-width: 340px;
+        padding: 10px;
+        background: rgba(245, 241, 232, 0.42);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: 10px;
+        box-shadow: 0 22px 48px rgba(40, 53, 43, 0.22);
+        transition: transform 0.25s var(--ease);
+        will-change: transform;
+      }
+
+      .chart-inner {
+        background: var(--white);
+        border-radius: 6px;
+        padding: 16px 14px 12px;
+      }
+
+      .chart-plot {
+        position: relative;
+        height: 132px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        align-items: end;
+        gap: 8px;
+        padding-top: 14px;
+      }
+
+      .chart-guide {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 60%;
+        border-top: 1.5px dashed rgba(40, 53, 43, 0.22);
+        pointer-events: none;
+        z-index: 3;
+        transition: bottom 0.75s var(--ease);
+      }
+
+      .chart-tag {
+        position: absolute;
+        left: 0;
+        top: -11px;
+        background: var(--forest);
+        color: var(--cream);
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1;
+        padding: 4px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .chart-bar-wrap {
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        cursor: pointer;
+        padding: 0 1px;
+      }
+
+      .chart-bar {
+        position: relative;
+        width: 100%;
+        height: 0%;
+        background: #e7e4db;
+        border-radius: 4px;
+        transition: height 0.9s var(--ease), background-color 0.35s var(--ease), transform 0.2s var(--ease);
+      }
+
+      .chart-bar-wrap:hover .chart-bar,
+      .chart-bar-wrap:active .chart-bar {
+        background: var(--sage);
+        transform: scaleY(1.03);
+        transform-origin: bottom;
+      }
+
+      .chart-bar.is-highlight {
+        background: var(--forest);
+      }
+
+      .chart-bar.is-highlight::before {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--sage);
+      }
+
+      .chart-bar.is-highlight::after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 8px;
+        height: 1.5px;
+        border-radius: 1px;
+        background: rgba(245, 241, 232, 0.85);
+      }
+
+      .chart-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+        text-align: center;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      .chart-day.is-highlight {
+        color: var(--olive);
+        font-weight: 600;
+      }
+
+      /* ---------------------------------------------------------
+         4. Gym Sections (Services, Equipment, Faculty, Plans)
+         --------------------------------------------------------- */
+      .section-block {
+        padding: clamp(64px, 7.5vw, 112px) clamp(16px, 3vw, 48px);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .section-block--cream {
+        background: var(--cream);
+      }
+
+      .section-block--white {
+        background: var(--white);
+      }
+
+      .section-block--olive {
+        background: var(--olive);
+        color: var(--cream);
+        border-bottom-color: rgba(245, 241, 232, 0.14);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: clamp(32px, 4vw, 52px);
+      }
+
+      .section-kicker {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--forest);
+      }
+
+      .section-block--olive .section-kicker {
+        color: var(--sage);
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-variation-settings: "opsz" 60;
+        font-size: clamp(34px, 3.6vw, 52px);
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+        max-width: 14em;
+        text-wrap: balance;
+      }
+
+      .section-lead {
+        margin: 0;
+        max-width: 36ch;
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .section-block--olive .section-lead {
+        color: var(--beige);
+      }
+
+      /* Filter Segmented Control */
+      .filter-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: var(--cream);
+        border: 1px solid var(--hairline);
+      }
+
+      .section-block--cream .filter-bar {
+        background: var(--white);
+      }
+
+      .filter-btn {
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+        transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+      }
+
+      .filter-btn:hover {
+        color: var(--olive);
+      }
+
+      .filter-btn.is-active {
+        background: var(--forest);
+        color: var(--cream);
+      }
+
+      /* Services Grid */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .service-card {
+        background: var(--cream);
+        border: 1px solid var(--hairline);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+        will-change: transform;
+      }
+
+      .service-card:hover {
+        border-color: var(--sage);
+      }
+
+      .service-card--featured {
+        grid-column: span 2;
+      }
+
+      .service-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--forest);
+      }
+
+      .service-inquire {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--hairline);
+        background: var(--white);
+        color: var(--forest);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+        flex-shrink: 0;
+      }
+
+      .service-card:hover .service-inquire {
+        background: var(--forest);
+        color: var(--cream);
+        transform: translate(2px, -2px);
+      }
+
+      .service-title {
+        margin: 12px 0 8px;
+        font-family: var(--serif);
+        font-size: 28px;
+        font-weight: 340;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+      }
+
+      .service-summary {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .service-outcome {
+        margin: 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+        font-size: 12.5px;
+        color: var(--forest);
+        font-weight: 500;
+      }
+
+      .service-outcome span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      /* 3D Tilt, Touch Glare & Tactile Press */
+      .equipment-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .tilt-card,
+      .service-card,
+      .plan-card {
+        position: relative;
+        --gx: 50%;
+        --gy: 50%;
+        --glow: 0;
+      }
+
+      .tilt-card::after,
+      .service-card::after,
+      .plan-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: var(--glow);
+        background: radial-gradient(
+          circle 190px at var(--gx) var(--gy),
+          rgba(163, 177, 138, 0.22),
+          transparent 72%
+        );
+        transition: opacity 0.28s var(--ease);
+        z-index: 3;
+      }
+
+      .tilt-card {
+        background: var(--white);
+        border: 1px solid var(--hairline);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.25s var(--ease), transform 0.22s var(--ease), box-shadow 0.25s var(--ease);
+        will-change: transform;
+      }
+
+      .tilt-card:hover {
+        border-color: var(--sage);
+      }
+
+      .tilt-card.is-touching,
+      .service-card.is-touching,
+      .plan-card.is-touching {
+        border-color: var(--forest);
+        box-shadow: 0 18px 36px rgba(40, 53, 43, 0.14);
+      }
+
+      .equipment-card {
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .card-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        overflow: hidden;
+        background: var(--beige);
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s var(--ease);
+      }
+
+      .tilt-card:hover .card-media img {
+        transform: scale(1.06);
+      }
+
+      .blueprint-fallback {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f5f1e8 0%, #dad7cd 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        color: var(--forest);
+      }
+
+      .card-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .card-kicker {
+        font-size: 12px;
+        color: var(--forest);
+        margin-bottom: 6px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 24px;
+        font-weight: 340;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: var(--olive);
+      }
+
+      .card-text {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .card-foot {
+        padding-top: 12px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .card-foot-action {
+        color: var(--forest);
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      /* Faculty & Transformations 3-col Grid */
+      .faculty-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .transformations-strip {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .transform-card {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        background: var(--cream);
+        border: 1px solid var(--hairline);
+        overflow: hidden;
+      }
+
+      .transform-media {
+        height: 100%;
+        min-height: 160px;
+        overflow: hidden;
+        background: var(--beige);
+      }
+
+      .transform-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s var(--ease);
+      }
+
+      .transform-card:hover .transform-media img {
+        transform: scale(1.06);
+      }
+
+      .transform-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .transform-metric {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--forest);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Membership Plans Grid */
+      .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .plan-card {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        background: var(--cream);
+        color: var(--olive);
+        border: 1px solid var(--hairline);
+        transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+        will-change: transform;
+      }
+
+      .plan-card--featured {
+        background: var(--forest);
+        color: var(--cream);
+        border-color: var(--sage);
+      }
+
+      .plan-top-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        margin-bottom: 8px;
+        color: var(--forest);
+      }
+
+      .plan-card--featured .plan-top-meta {
+        color: var(--sage);
+      }
+
+      .plan-name {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 340;
+        line-height: 1.08;
+      }
+
+      .plan-tagline {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .plan-card--featured .plan-tagline {
+        color: var(--beige);
+      }
+
+      .plan-price-row {
+        padding-top: 16px;
+        border-top: 1px solid rgba(40, 53, 43, 0.14);
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .plan-card--featured .plan-price-row {
+        border-top-color: rgba(245, 241, 232, 0.18);
+      }
+
+      .plan-price {
+        font-family: var(--serif);
+        font-size: 38px;
+        font-weight: 500;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .plan-period {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .plan-card--featured .plan-period {
+        color: var(--beige);
+      }
+
+      .plan-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 13.5px;
+      }
+
+      .plan-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        line-height: 1.4;
+      }
+
+      .plan-cta {
+        width: 100%;
+        height: 46px;
+        font-size: 14px;
+        font-weight: 500;
+        background: var(--forest);
+        color: var(--cream);
+        transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+      }
+
+      .plan-cta:hover {
+        background: var(--olive);
+      }
+
+      .plan-card--featured .plan-cta {
+        background: var(--cream);
+        color: var(--olive);
+      }
+
+      .plan-card--featured .plan-cta:hover {
+        background: var(--white);
+      }
+
+      /* ---------------------------------------------------------
+         5. Second WebGL Torn-Paper Band (Twilight Sanctuary)
+         --------------------------------------------------------- */
+      .night-band {
+        position: relative;
+        height: clamp(340px, 34vw, 490px);
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--olive);
+        background-image: url("/src/assets/images/shakti_twilight_sanctuary_1797010858814.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .night-band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(40, 53, 43, 0.72) 0%,
+          rgba(40, 53, 43, 0.35) 55%,
+          rgba(40, 53, 43, 0.55) 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .night-overlay {
+        position: relative;
+        z-index: 6;
+        height: 100%;
+        padding: clamp(24px, 3.2vw, 44px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .night-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-variation-settings: "opsz" 72;
+        font-size: clamp(36px, 4.4vw, 64px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: var(--white);
+        text-shadow: 0 2px 24px rgba(20, 26, 21, 0.55);
+      }
+
+      .night-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .night-sub {
+        margin: 0;
+        max-width: 34em;
+        font-size: 15.5px;
+        line-height: 1.5;
+        color: var(--cream);
+        text-shadow: 0 1px 14px rgba(20, 26, 21, 0.65);
+      }
+
+      .night-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        pointer-events: auto;
+        flex-shrink: 0;
+      }
+
+      .cta-white {
+        height: 52px;
+        padding: 0 28px;
+        background: var(--cream);
+        color: var(--olive);
+        font-size: 15px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+      }
+
+      .cta-white:hover {
+        background: var(--forest);
+        color: var(--cream);
+      }
+
+      /* Footer */
+      .footer {
+        padding: 20px clamp(14px, 2vw, 24px) 16px;
+        background: var(--paper);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--forest);
+      }
+
+      /* Modals (Consultation / Enrollment / Equipment Inspect / Member Portal) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(40, 53, 43, 0.62);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 560px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: var(--white);
+        border: 1px solid var(--hairline);
+        padding: 28px;
+        box-shadow: 0 28px 60px rgba(20, 26, 21, 0.28);
+      }
+
+      .modal-panel--wide {
+        max-width: 760px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 340;
+        font-size: 30px;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--olive);
+      }
+
+      .modal-close {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--hairline);
+        font-size: 18px;
+        line-height: 1;
+        color: var(--olive);
+        flex-shrink: 0;
+      }
+
+      .modal-close:hover {
+        background: var(--cream);
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .field-input,
+      .field-select,
+      .field-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--hairline);
+        font-family: var(--sans);
+        font-size: 14.5px;
+        color: var(--olive);
+        background: var(--cream);
+        border-radius: 0;
+      }
+
+      .field-input,
+      .field-select {
+        height: 44px;
+      }
+
+      .modal-status {
+        font-size: 14px;
+        color: var(--forest);
+        font-weight: 500;
+        margin: 4px 0 0;
+      }
+
+      .portal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .portal-card {
+        background: var(--cream);
+        border: 1px solid var(--hairline);
+        padding: 16px;
+      }
+
+      .portal-card h4 {
+        margin: 0 0 4px;
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 400;
+      }
+
+      .portal-card-meta {
+        font-size: 12px;
+        color: var(--forest);
+        margin-bottom: 8px;
+      }
+
+      .portal-card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.45;
+        white-space: pre-line;
+      }
+
+      .eq-modal-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .eq-nav-btn {
+        height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--hairline);
+        background: var(--cream);
+        color: var(--olive);
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .eq-nav-btn:hover {
+        background: var(--forest);
+        color: var(--cream);
+        border-color: var(--forest);
+      }
+
+      .eq-cue-box {
+        margin-top: 14px;
+        padding: 14px;
+        background: var(--cream);
+        border: 1px solid var(--hairline);
+        font-size: 13.5px;
+        color: var(--olive);
+        line-height: 1.5;
+      }
+
+      .eq-cue-meta {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--forest);
+        margin-bottom: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------------------------------------------------------
+         6. Responsive Breakpoints
+         --------------------------------------------------------- */
+      @media (max-width: 1120px) {
+        .equipment-grid,
+        .plans-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .nav-ghost-link {
+          display: none;
+        }
+
+        .brand-box {
+          height: 46px;
+          padding: 2px 2px 2px 12px;
+        }
+
+        .brand-name {
+          font-size: 14px;
+        }
+
+        .menu-btn {
+          width: 40px;
+          height: 40px;
+        }
+
+        .cta-primary,
+        .cta-secondary,
+        .cta-white {
+          height: 44px;
+          padding: 0 20px;
+          font-size: 14px;
+        }
+
+        .hero-content {
+          flex-direction: column;
+          align-items: flex-start;
+          bottom: 42px;
+        }
+
+        .logo-cell {
+          width: 185px;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .features-right {
+          order: -1;
+        }
+
+        .faculty-grid,
+        .transformations-strip,
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card--featured {
+          grid-column: span 1;
+        }
+
+        .night-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .feature-grid,
+        .equipment-grid,
+        .plans-grid,
+        .modal-row,
+        .portal-grid,
+        .transform-card {
+          grid-template-columns: 1fr;
+        }
+
+        .chart-card {
+          width: 68%;
+          top: 16px;
+          right: 16px;
+        }
+
+        .proof-text {
+          font-size: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo-track {
+          animation: none;
+        }
+        .line-inner,
+        .avatar,
+        .reveal-item,
+        .chart-bar,
+        .tilt-card,
+        .service-card {
+          transition: none;
+        }
+        .tab-progress-fill.is-running {
+          animation: none;
+          transform: scaleX(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <!-- 1. Hero (WebGL Torn-Paper Sanctuary Reveal) -->
+      <section class="hero" id="hero" aria-label="STUDIO SHAKTI hero">
+        <canvas class="tear-canvas" id="hero-canvas"></canvas>
+        <div class="touch-ripple-layer" id="hero-ripples"></div>
+
+        <header class="hero-nav">
+          <div style="position: relative">
+            <div class="brand-box">
+              <a href="#hero" class="brand-link" aria-label="STUDIO SHAKTI home">
+                <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 19 A14 14 0 0 1 18 5"
+                    stroke="#344e41"
+                    stroke-width="2.4"
+                    stroke-linecap="butt"
+                  />
+                  <path
+                    d="M9 19 A9 9 0 0 1 18 10"
+                    stroke="#a3b18a"
+                    stroke-width="2"
+                    stroke-linecap="butt"
+                  />
+                  <circle cx="18" cy="18" r="2.3" fill="#344e41" />
+                </svg>
+                <span class="brand-name">STUDIO SHAKTI</span>
+              </a>
+              <button
+                type="button"
+                class="menu-btn"
+                id="menu-btn"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+              >
+                <span class="menu-line menu-line--top"></span>
+                <span class="menu-line menu-line--bot"></span>
+              </button>
+            </div>
+
+            <nav class="nav-dropdown" id="nav-dropdown" aria-label="Primary navigation">
+              <a href="#about">About &amp; Philosophy</a>
+              <a href="#services">10 Club Disciplines</a>
+              <a href="#equipment">Equipment Showcase</a>
+              <a href="#faculty">Trainers &amp; Results</a>
+              <a href="#plans">Membership Plans</a>
+              <button type="button" data-open-modal="portal">Member Protocols</button>
+              <button type="button" data-open-modal="tour">Book Sanctuary Tour</button>
+            </nav>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-ghost-link" data-open-modal="portal">Member Portal</button>
+            <button type="button" class="cta-primary" data-open-modal="tour">Join Now</button>
+          </div>
+        </header>
+
+        <div class="hero-content">
+          <div class="hero-title-group">
+            <p class="hero-kicker">Flagship Wellness Sanctuary · Lodhi Estate, New Delhi</p>
+            <h1 class="hero-title">STUDIO SHAKTI</h1>
+            <p class="hero-tagline">Strength Within. Power Beyond.</p>
+          </div>
+
+          <div class="hero-ctas">
+            <button type="button" class="cta-primary" data-open-modal="tour">Join Now</button>
+            <a href="#about" class="cta-secondary">Explore Our Gym</a>
+          </div>
+        </div>
+
+        <div class="hero-hint" id="hero-hint">Touch, drag or move to tear &amp; reveal strength within</div>
+        <button type="button" class="tear-mode-btn" id="hero-tear-lock" aria-pressed="false">
+          Free-Drag Tear: Off
+        </button>
+      </section>
+
+      <!-- 2. Intro & Disciplines Marquee -->
+      <section class="intro" id="intro">
+        <div class="social-proof" data-reveal>
+          <div class="hairline-fade hairline-fade--left"></div>
+          <div class="proof-pill">
+            <div class="avatar-group" aria-hidden="true">
+              <span class="avatar avatar--1"></span>
+              <span class="avatar avatar--2"></span>
+              <span class="avatar avatar--3"></span>
+              <span class="avatar avatar--4"></span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <span class="proof-text">42 Golf Links Road · 14,000 sq ft Sanctuary</span>
+          </div>
+          <div class="hairline-fade hairline-fade--right"></div>
+        </div>
+
+        <h2 class="intro-title" data-reveal>
+          <span class="line-mask"><span class="line-inner">Strength Within.</span></span>
+          <span class="line-mask line-mask--2"><span class="line-inner">Power Beyond.</span></span>
+        </h2>
+
+        <p class="intro-sub">
+          Born from the belief that serious athletic conditioning belongs in spaces of calm
+          intention, STUDIO SHAKTI replaces harsh fluorescent gyms with sunlit travertine halls,
+          natural greenery, and calibrated performance coaching.
+        </p>
+      </section>
+
+      <div class="logo-strip" aria-label="Studio Shakti disciplines">
+        <div class="logo-track" id="logo-track"></div>
+      </div>
+
+      <!-- 3. Interactive Club Pillars (Same Auto-Advancing Tab Bar + 3D Chart Collage) -->
+      <section class="features" id="about" data-reveal>
+        <div class="features-left">
+          <div>
+            <div class="tab-bar reveal-item reveal-item--1" id="tab-bar" role="tablist">
+              <div class="tab-slab" id="tab-slab"></div>
+              <div class="tab-progress" id="tab-progress">
+                <div class="tab-progress-fill" id="tab-progress-fill"></div>
+              </div>
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="0">
+                Philosophy
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="1">
+                Training
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2">
+                Nutrition
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3">
+                Mission
+              </button>
+            </div>
+
+            <div class="feature-copy reveal-item reveal-item--2" id="feature-copy">
+              <h2 class="feature-heading" id="feature-heading">
+                Calm focus builds unshakeable strength
+              </h2>
+              <p class="feature-desc" id="feature-desc">
+                Natural limestone, diffused daylight, and acoustic sage paneling lower stress while
+                capped membership guarantees immediate access to calibrated equipment.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-grid reveal-item reveal-item--3" id="feature-grid"></div>
+        </div>
+
+        <div class="features-right reveal-item reveal-item--4" id="features-right">
+          <div class="statues-frame" id="statues-frame">
+            <img
+              class="statues-img"
+              id="statues-img"
+              src="/src/assets/images/about_shakti_courtyard_1797008727253.jpg"
+              alt="Studio Shakti limestone courtyard and olive recovery lounge"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+
+          <div class="chart-card reveal-item reveal-item--5" id="chart-card">
+            <div class="chart-inner">
+              <div class="chart-plot" id="chart-plot">
+                <div class="chart-guide" id="chart-guide" style="bottom: 64%">
+                  <span class="chart-tag" id="chart-tag">Club Rhythm</span>
+                </div>
+              </div>
+              <div class="chart-days" id="chart-days"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Ten Curated Gym Services -->
+      <section class="section-block section-block--white" id="services">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 · Club Disciplines</p>
+            <h2 class="section-title">Ten curated pathways to measurable capability</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter gym services">
+            <button type="button" class="filter-btn is-active" data-srv-cat="All">All</button>
+            <button type="button" class="filter-btn" data-srv-cat="Strength">Strength</button>
+            <button type="button" class="filter-btn" data-srv-cat="Conditioning">Conditioning</button>
+            <button type="button" class="filter-btn" data-srv-cat="Transformation">Transformation</button>
+            <button type="button" class="filter-btn" data-srv-cat="Coaching">Coaching</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </section>
+
+      <!-- 5. Professional Equipment Showcase (with 3D Tilt & Hover Zoom) -->
+      <section class="section-block section-block--cream" id="equipment">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 · Equipment Architecture</p>
+            <h2 class="section-title">Calibrated steel, walnut &amp; biomechanical craft</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter gym equipment by zone">
+            <button type="button" class="filter-btn is-active" data-eq-zone="All">All</button>
+            <button type="button" class="filter-btn" data-eq-zone="Free Weights">Free Weights</button>
+            <button type="button" class="filter-btn" data-eq-zone="Plate & Cable Suite">Plate &amp; Cable Suite</button>
+            <button type="button" class="filter-btn" data-eq-zone="Cardio Pavilion">Cardio Pavilion</button>
+            <button type="button" class="filter-btn" data-eq-zone="Functional Atelier">Functional Atelier</button>
+          </div>
+        </div>
+
+        <div class="equipment-grid" id="equipment-grid"></div>
+      </section>
+
+      <!-- 6. Master Coaching Faculty & Transformations -->
+      <section class="section-block section-block--white" id="faculty">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">04 · Master Coaching Faculty</p>
+            <h2 class="section-title">Guided by certified performance specialists</h2>
+          </div>
+          <p class="section-lead">
+            Every coach blends biomechanical precision with whole-food nutrition and sustainable
+            recovery architecture.
+          </p>
+        </div>
+
+        <div class="faculty-grid" id="faculty-grid"></div>
+        <div class="transformations-strip" id="transformations-strip"></div>
+      </section>
+
+      <!-- 7. Membership Plans -->
+      <section class="section-block section-block--olive" id="plans">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">05 · Club Memberships</p>
+            <h2 class="section-title">Intentional tiers designed around lasting discipline</h2>
+          </div>
+          <p class="section-lead">
+            Every tier includes full sanctuary access, baseline fitness diagnostics, and
+            personalized workout and diet protocols.
+          </p>
+        </div>
+
+        <div class="plans-grid" id="plans-grid"></div>
+      </section>
+
+      <!-- 8. Second WebGL Torn-Paper Band (Daylight Sanctuary tearing into Twilight Sanctuary) -->
+      <section class="night-band" id="night-band" aria-label="Visit Studio Shakti">
+        <canvas class="tear-canvas" id="night-canvas"></canvas>
+        <div class="touch-ripple-layer" id="night-ripples"></div>
+        <button type="button" class="tear-mode-btn" id="night-tear-lock" aria-pressed="false">
+          Free-Drag Tear: Off
+        </button>
+        <div class="night-overlay">
+          <h2 class="night-title" data-reveal>
+            <span class="line-mask"><span class="line-inner">Train in Stillness.</span></span>
+            <span class="line-mask line-mask--2"><span class="line-inner">Rise in Power.</span></span>
+          </h2>
+          <div class="night-bottom">
+            <p class="night-sub">
+              42 Golf Links Road, Lodhi Estate, New Delhi 110003 · Mon–Fri 05:30 AM – 10:30 PM ·
+              Sat–Sun 06:30 AM – 09:00 PM · +91 98110 42890
+            </p>
+            <div class="night-actions">
+              <button type="button" class="cta-secondary" data-open-modal="portal">
+                View Protocols
+              </button>
+              <button type="button" class="cta-white" data-open-modal="tour">
+                Book Private Tour
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiet Footer -->
+      <footer class="footer">
+        <span>© 2026 STUDIO SHAKTI · 42 Golf Links Road, Lodhi Estate, New Delhi</span>
+        <div class="footer-links">
+          <a href="#about">Philosophy</a>
+          <span aria-hidden="true">·</span>
+          <a href="#services">Services</a>
+          <span aria-hidden="true">·</span>
+          <a href="#equipment">Equipment</a>
+          <span aria-hidden="true">·</span>
+          <a href="#plans">Memberships</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+919811042890">+91 98110 42890</a>
+          <span aria-hidden="true">·</span>
+          <span>@studioshakti.club</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal: Tour / Membership Enrollment -->
+    <div class="modal-backdrop" id="tour-modal" role="dialog" aria-modal="true" aria-labelledby="tour-modal-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <p class="section-kicker" style="margin-bottom: 4px">Concierge Desk</p>
+            <h3 class="modal-title" id="tour-modal-title">Join STUDIO SHAKTI</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="tour-modal" aria-label="Close dialog">×</button>
+        </div>
+        <form class="modal-form" id="tour-form">
+          <div class="modal-row">
+            <div>
+              <label class="field-label" for="tour-name">Full Name</label>
+              <input class="field-input" id="tour-name" type="text" required placeholder="Ananya Verma" />
+            </div>
+            <div>
+              <label class="field-label" for="tour-phone">Phone / WhatsApp</label>
+              <input class="field-input" id="tour-phone" type="tel" required placeholder="+91 98110 00000" />
+            </div>
+          </div>
+          <div class="modal-row">
+            <div>
+              <label class="field-label" for="tour-email">Email Address</label>
+              <input class="field-input" id="tour-email" type="email" required placeholder="ananya@example.com" />
+            </div>
+            <div>
+              <label class="field-label" for="tour-plan">Membership / Interest</label>
+              <select class="field-select" id="tour-plan">
+                <option value="Private Sanctuary Tour">Private Sanctuary Tour</option>
+                <option value="Monthly Sanctuary (₹6,500)">Monthly Sanctuary (₹6,500)</option>
+                <option value="Quarterly Equilibrium (₹17,500)">Quarterly Equilibrium (₹17,500)</option>
+                <option value="Half-Yearly Ascent (₹32,000)">Half-Yearly Ascent (₹32,000)</option>
+                <option value="Annual Patron (₹58,000)">Annual Patron (₹58,000)</option>
+                <option value="Personal Training">Personal Training</option>
+                <option value="Weight Loss Programs">Weight Loss Programs</option>
+                <option value="Muscle Building Programs">Muscle Building Programs</option>
+                <option value="Diet and Nutrition Guidance">Diet and Nutrition Guidance</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="tour-notes">Training Goals &amp; Preferred Timing</label>
+            <textarea
+              class="field-textarea"
+              id="tour-notes"
+              rows="3"
+              placeholder="Share your goals, training experience, or preferred tour slot."
+            ></textarea>
+          </div>
+          <button type="submit" class="cta-primary" style="width: 100%">Confirm Concierge Request</button>
+          <p class="modal-status" id="tour-status"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Member Training & Nutrition Protocols -->
+    <div class="modal-backdrop" id="portal-modal" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+      <div class="modal-panel modal-panel--wide">
+        <div class="modal-head">
+          <div>
+            <p class="section-kicker" style="margin-bottom: 4px">Member Architecture</p>
+            <h3 class="modal-title" id="portal-modal-title">Workout &amp; Diet Protocols</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="portal-modal" aria-label="Close dialog">×</button>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Switch protocol category">
+          <button type="button" class="filter-btn is-active" data-proto-tab="workouts">
+            Workout Templates (4)
+          </button>
+          <button type="button" class="filter-btn" data-proto-tab="diets">
+            Nutrition Protocols (4)
+          </button>
+        </div>
+
+        <div class="portal-grid" id="portal-grid"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Equipment Inspection -->
+    <div class="modal-backdrop" id="eq-modal" role="dialog" aria-modal="true" aria-labelledby="eq-modal-title">
+      <div class="modal-panel" id="eq-modal-panel">
+        <div class="modal-head">
+          <div>
+            <p class="section-kicker" id="eq-modal-kicker" style="margin-bottom: 4px"></p>
+            <h3 class="modal-title" id="eq-modal-title"></h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="eq-modal" aria-label="Close dialog">×</button>
+        </div>
+        <div id="eq-modal-media" class="card-media" style="margin-bottom: 16px"></div>
+        <p id="eq-modal-desc" style="margin: 0 0 14px; font-size: 14.5px; color: var(--muted)"></p>
+        <div class="modal-row" style="padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 13px">
+          <div>
+            <span style="color: var(--muted); display: block; margin-bottom: 2px">Target Focus</span>
+            <strong id="eq-modal-focus" style="color: var(--olive)"></strong>
+          </div>
+          <div>
+            <span style="color: var(--muted); display: block; margin-bottom: 2px">Engineering Spec</span>
+            <strong id="eq-modal-spec" style="color: var(--forest)"></strong>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px">
+          <div class="filter-bar" role="tablist" aria-label="Training setup mode" style="width: 100%; display: grid; grid-template-columns: repeat(3, 1fr)">
+            <button type="button" class="filter-btn is-active" data-eq-mode="hypertrophy">Hypertrophy</button>
+            <button type="button" class="filter-btn" data-eq-mode="strength">Strength</button>
+            <button type="button" class="filter-btn" data-eq-mode="mobility">Controlled</button>
+          </div>
+          <div class="eq-cue-box" id="eq-cue-box">
+            <div class="eq-cue-meta" id="eq-cue-meta"></div>
+            <div id="eq-cue-text"></div>
+          </div>
+        </div>
+
+        <div class="eq-modal-nav">
+          <button type="button" class="eq-nav-btn" id="eq-prev-btn">← Previous</button>
+          <button type="button" class="cta-primary" id="eq-book-btn" style="height: 40px; padding: 0 18px; font-size: 13px">Book Coach Intro</button>
+          <button type="button" class="eq-nav-btn" id="eq-next-btn">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const IMAGES = {
+          hero: "/src/assets/images/hero_shakti_sanctuary_1797008726759.jpg",
+          courtyard: "/src/assets/images/about_shakti_courtyard_1797008727253.jpg",
+          strength: "/src/assets/images/equipment_strength_suite_1797008726973.jpg",
+          cardio: "/src/assets/images/equipment_cardio_pavilion_1797008726824.jpg",
+          coaching: "/src/assets/images/trainer_coaching_session_1797008726917.jpg",
+          atelier: "/src/assets/images/gallery_functional_atelier_1797008729096.jpg",
+          twilight: "/src/assets/images/shakti_twilight_sanctuary_1797010858814.jpg",
+          smith: "/src/assets/images/eq_smith_machine_1797011138482.jpg",
+          legPress: "/src/assets/images/eq_leg_press_1797011138202.jpg",
+          latPulldown: "/src/assets/images/eq_lat_pulldown_1797011138522.jpg",
+          chestPress: "/src/assets/images/eq_chest_press_1797011138723.jpg"
+        };
+
+        // ---------------------------------------------------------
+        // 1. Navigation Menu & Modals
+        // ---------------------------------------------------------
+        const menuBtn = document.getElementById("menu-btn");
+        const navDropdown = document.getElementById("nav-dropdown");
+        menuBtn.addEventListener("click", () => {
+          const isOpen = navDropdown.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        navDropdown.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navDropdown.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        const tourModal = document.getElementById("tour-modal");
+        const portalModal = document.getElementById("portal-modal");
+        const eqModal = document.getElementById("eq-modal");
+        const tourPlanSelect = document.getElementById("tour-plan");
+        const tourStatus = document.getElementById("tour-status");
+        const tourForm = document.getElementById("tour-form");
+
+        function openTourModal(presetValue) {
+          navDropdown.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          tourStatus.textContent = "";
+          if (presetValue) {
+            const match = Array.from(tourPlanSelect.options).find(
+              (o) => o.value === presetValue || o.value.startsWith(presetValue)
+            );
+            if (match) {
+              tourPlanSelect.value = match.value;
+            } else {
+              const opt = new Option(presetValue, presetValue, true, true);
+              tourPlanSelect.add(opt);
+            }
+          }
+          tourModal.classList.add("is-open");
+        }
+
+        document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navDropdown.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            if (btn.dataset.openModal === "portal") {
+              portalModal.classList.add("is-open");
+            } else {
+              openTourModal("Private Sanctuary Tour");
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById(btn.dataset.closeModal).classList.remove("is-open");
+          });
+        });
+
+        [tourModal, portalModal, eqModal].forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) backdrop.classList.remove("is-open");
+          });
+        });
+
+        tourForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("tour-name").value.trim();
+          const plan = tourPlanSelect.value;
+          tourStatus.textContent = `Thank you, ${name}. Our Lodhi Estate concierge will confirm your ${plan} request shortly.`;
+          tourForm.reset();
+        });
+
+        // ---------------------------------------------------------
+        // 2. Disciplines Marquee Strip (3 seamless copies)
+        // ---------------------------------------------------------
+        const MARQUEE_ITEMS = [
+          { label: "Weight Training", serif: false },
+          { label: "Personal Training", serif: true },
+          { label: "Cardio Pavilion", serif: false },
+          { label: "Strength Training", serif: false },
+          { label: "Bodybuilding", serif: true },
+          { label: "Functional Atelier", serif: false },
+          { label: "Weight Loss", serif: false },
+          { label: "Muscle Building", serif: true },
+          { label: "Fitness Assessment", serif: false },
+          { label: "Diet & Nutrition", serif: true }
+        ];
+
+        const MARQUEE_HTML = MARQUEE_ITEMS.map(
+          (item) => `
+            <div class="logo-cell">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="6" cy="6" r="1.4" fill="currentColor"/>
+              </svg>
+              <span class="${item.serif ? "logo-cell-serif" : ""}">${item.label}</span>
+            </div>`
+        ).join("");
+
+        document.getElementById("logo-track").innerHTML =
+          MARQUEE_HTML + MARQUEE_HTML + MARQUEE_HTML;
+
+        // ---------------------------------------------------------
+        // 3. Scroll Reveals
+        // ---------------------------------------------------------
+        const revealEls = document.querySelectorAll("[data-reveal]");
+        if (REDUCED_MOTION) {
+          revealEls.forEach((el) => el.classList.add("is-visible"));
+        } else {
+          const revObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  revObs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14 }
+          );
+          revealEls.forEach((el) => revObs.observe(el));
+        }
+
+        // ---------------------------------------------------------
+        // 4. Interactive Club Pillars Tabs + 3D Chart Card
+        // ---------------------------------------------------------
+        const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const TABS = [
+          {
+            heading: "Calm focus builds unshakeable strength",
+            desc: "Natural limestone, diffused daylight, and acoustic sage paneling lower stress while capped membership guarantees immediate access to calibrated equipment.",
+            image: IMAGES.courtyard,
+            alt: "Studio Shakti limestone courtyard and olive recovery lounge",
+            items: [
+              { title: "Biomechanical Precision", sub: "Mobility, posture screening & calibrated overload." },
+              { title: "Restorative Architecture", sub: "14,000 sq ft of limestone & quiet greenery." },
+              { title: "Uncrowded Sanctuary", sub: "Capped intake with zero wait times on racks." },
+              { title: "Integrated Nutrition", sub: "Training & meal protocols unified in one place." }
+            ],
+            tag: "Club Rhythm",
+            bars: [64, 78, 86, 94, 82, 70, 58],
+            highlight: "Thu",
+            dash: 68
+          },
+          {
+            heading: "Periodized power & athletic longevity",
+            desc: "From competition Olympic barbells and Eleiko plates to 20-meter olive turf sleds, every training block produces verifiable strength and VO2 progress.",
+            image: IMAGES.coaching,
+            alt: "Coach Aarav guiding 1-on-1 kettlebell and barbell mechanics",
+            items: [
+              { title: "Weight & Strength", sub: "Calibrated free weights & RPE barbell cycles." },
+              { title: "Personal Coaching", sub: "Dedicated 1-on-1 biomechanical guidance." },
+              { title: "Cardio Conditioning", sub: "Zone-2 base & anaerobic slat-belt intervals." },
+              { title: "Functional Atelier", sub: "Birch rings, kettlebells & 20 m olive turf." }
+            ],
+            tag: "Strength Load",
+            bars: [52, 74, 92, 68, 88, 60, 40],
+            highlight: "Wed",
+            dash: 62
+          },
+          {
+            heading: "Whole-food precision tailored to your life",
+            desc: "Mediterranean-Indian fusion macro protocols crafted around travel, executive schedules, and clean body recomposition without crash dieting.",
+            image: IMAGES.atelier,
+            alt: "Functional movement and recovery atelier at Studio Shakti",
+            items: [
+              { title: "Lean Recomposition", sub: "1,950 kcal · 150g protein retention deficit." },
+              { title: "Hypertrophy Surplus", sub: "2,850 kcal · 185g protein muscle growth." },
+              { title: "Vitality Balance", sub: "2,300 kcal · Anti-inflammatory executive fuel." },
+              { title: "Clean Mass Fuel", sub: "3,350 kcal · 5 whole-food feedings daily." }
+            ],
+            tag: "Protein Target",
+            bars: [76, 84, 80, 96, 88, 72, 68],
+            highlight: "Thu",
+            dash: 74
+          },
+          {
+            heading: "Our mission, vision & living standards",
+            desc: "To set the benchmark for luxury wellness clubs across India—where evidence-based physical power and mental stillness reinforce one another daily.",
+            image: IMAGES.cardio,
+            alt: "Walnut treadmills and botanical view in Cardio Pavilion",
+            items: [
+              { title: "Our Mission", sub: "Evidence-based coaching honoring longevity." },
+              { title: "Our Vision", sub: "Physical power paired with daily stillness." },
+              { title: "Baseline Audit", sub: "45-min posture, grip & InBody screening." },
+              { title: "Open 7 Days", sub: "05:30 AM – 10:30 PM weekdays at Lodhi Estate." }
+            ],
+            tag: "Recovery Index",
+            bars: [58, 70, 82, 76, 94, 86, 80],
+            highlight: "Fri",
+            dash: 64
+          }
+        ];
+
+        const FEATURE_ICONS = [
+          `<svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15 L8 10 L12 12.5 L17 5"/><circle cx="17" cy="5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+          `<svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5 V10 L12.5 11.5"/></svg>`,
+          `<svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="10" width="3" height="6.5"/><rect x="8.5" y="6.5" width="3" height="10"/><rect x="13.5" y="3.5" width="3" height="13"/></svg>`,
+          `<svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10 L8 14 L16 6"/></svg>`
+        ];
+
+        const tabBar = document.getElementById("tab-bar");
+        const tabSlab = document.getElementById("tab-slab");
+        const tabProgress = document.getElementById("tab-progress");
+        const tabProgressFill = document.getElementById("tab-progress-fill");
+        const tabButtons = Array.from(tabBar.querySelectorAll(".tab-btn"));
+        const featureCopy = document.getElementById("feature-copy");
+        const featureHeading = document.getElementById("feature-heading");
+        const featureDesc = document.getElementById("feature-desc");
+        const featureGrid = document.getElementById("feature-grid");
+        const statuesImg = document.getElementById("statues-img");
+        const chartPlot = document.getElementById("chart-plot");
+        const chartGuide = document.getElementById("chart-guide");
+        const chartTag = document.getElementById("chart-tag");
+        const chartDays = document.getElementById("chart-days");
+
+        const barEls = [];
+        const dayEls = [];
+        DAYS.forEach((day, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "chart-bar-wrap";
+          wrap.setAttribute("role", "button");
+          wrap.setAttribute("tabindex", "0");
+          wrap.setAttribute("aria-label", `Inspect ${day} metric`);
+          const bar = document.createElement("div");
+          bar.className = "chart-bar";
+          wrap.appendChild(bar);
+          chartPlot.appendChild(wrap);
+          barEls.push(bar);
+
+          const dEl = document.createElement("span");
+          dEl.className = "chart-day";
+          dEl.textContent = day;
+          chartDays.appendChild(dEl);
+          dayEls.push(dEl);
+
+          const selectBar = () => {
+            const tabData = TABS[activeTab];
+            const val = tabData.bars[idx];
+            barEls.forEach((b, i) => b.classList.toggle("is-highlight", i === idx));
+            dayEls.forEach((d, i) => d.classList.toggle("is-highlight", i === idx));
+            chartTag.textContent = `${tabData.tag} · ${day} ${val}%`;
+            chartGuide.style.bottom = Math.min(88, Math.max(14, val)) + "%";
+          };
+          wrap.addEventListener("click", selectBar);
+          wrap.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectBar();
+            }
+          });
+        });
+
+        function renderFeatureGrid(items) {
+          featureGrid.innerHTML = items
+            .map(
+              (item, idx) => `
+              <div class="feature-cell">
+                ${FEATURE_ICONS[idx % FEATURE_ICONS.length]}
+                <div class="feature-label">${item.title}</div>
+                <div class="feature-sub">${item.sub}</div>
+              </div>`
+            )
+            .join("");
+        }
+
+        function applyChartData(data) {
+          chartTag.textContent = data.tag;
+          chartGuide.style.bottom = data.dash + "%";
+          data.bars.forEach((val, idx) => {
+            const bar = barEls[idx];
+            const isHi = DAYS[idx] === data.highlight;
+            bar.classList.toggle("is-highlight", isHi);
+            dayEls[idx].classList.toggle("is-highlight", isHi);
+            bar.style.transitionDelay = REDUCED_MOTION ? "0ms" : idx * 45 + "ms";
+            bar.style.height = val + "%";
+          });
+        }
+
+        let activeTab = 0;
+        let autoAdvanceStopped = REDUCED_MOTION;
+        let tabTimer = null;
+
+        function restartProgressLine() {
+          tabProgressFill.classList.remove("is-running");
+          void tabProgressFill.offsetWidth;
+          if (!autoAdvanceStopped) {
+            tabProgressFill.classList.add("is-running");
+          }
+        }
+
+        function setTab(index, userClicked) {
+          if (userClicked) {
+            autoAdvanceStopped = true;
+            clearTimeout(tabTimer);
+          }
+          activeTab = index;
+          const data = TABS[index];
+
+          tabButtons.forEach((btn, i) => {
+            const on = i === index;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-selected", String(on));
+          });
+
+          tabSlab.style.transform = `translateX(${index * 100}%)`;
+          tabProgress.style.transform = `translateX(${index * 100}%)`;
+
+          if (statuesImg.getAttribute("src") !== data.image) {
+            statuesImg.src = data.image;
+            statuesImg.alt = data.alt;
+          }
+
+          if (REDUCED_MOTION) {
+            featureHeading.textContent = data.heading;
+            featureDesc.textContent = data.desc;
+            renderFeatureGrid(data.items);
+            applyChartData(data);
+            return;
+          }
+
+          featureCopy.classList.add("is-swapping");
+          featureGrid.querySelectorAll(".feature-cell").forEach((c) => c.classList.add("is-swapping"));
+
+          setTimeout(() => {
+            featureHeading.textContent = data.heading;
+            featureDesc.textContent = data.desc;
+            renderFeatureGrid(data.items);
+            const newCells = featureGrid.querySelectorAll(".feature-cell");
+            newCells.forEach((c) => c.classList.add("is-swapping"));
+            requestAnimationFrame(() => {
+              featureCopy.classList.remove("is-swapping");
+              newCells.forEach((c, i) => {
+                c.style.transitionDelay = i * 40 + "ms";
+                c.classList.remove("is-swapping");
+              });
+            });
+          }, 220);
+
+          applyChartData(data);
+          restartProgressLine();
+        }
+
+        renderFeatureGrid(TABS[0].items);
+        requestAnimationFrame(() => applyChartData(TABS[0]));
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => setTab(Number(btn.dataset.tab), true));
+        });
+
+        let tabHovered = false;
+        let remainingMs = 4200;
+        let lastTick = performance.now();
+
+        function scheduleAdvance() {
+          if (autoAdvanceStopped) return;
+          clearTimeout(tabTimer);
+          lastTick = performance.now();
+          tabTimer = setTimeout(() => {
+            if (!autoAdvanceStopped && !tabHovered) {
+              remainingMs = 4200;
+              setTab((activeTab + 1) % TABS.length, false);
+              scheduleAdvance();
+            }
+          }, remainingMs);
+        }
+
+        tabBar.addEventListener("mouseenter", () => {
+          tabHovered = true;
+          remainingMs = Math.max(200, remainingMs - (performance.now() - lastTick));
+          clearTimeout(tabTimer);
+        });
+
+        tabBar.addEventListener("mouseleave", () => {
+          tabHovered = false;
+          if (!autoAdvanceStopped) scheduleAdvance();
+        });
+
+        if (!autoAdvanceStopped) {
+          restartProgressLine();
+          scheduleAdvance();
+        }
+
+        const featuresRight = document.getElementById("features-right");
+        const chartCard = document.getElementById("chart-card");
+
+        if (!REDUCED_MOTION) {
+          const applyParallaxTilt = (clientX, clientY) => {
+            const rect = featuresRight.getBoundingClientRect();
+            const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+            const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+            statuesImg.style.transform = `translate3d(${(-nx * 20).toFixed(1)}px, ${(-ny * 20).toFixed(1)}px, 0)`;
+            chartCard.style.transform = `perspective(900px) translate3d(${(nx * 28).toFixed(1)}px, ${(ny * 28).toFixed(1)}px, 0) rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 7).toFixed(2)}deg)`;
+          };
+
+          const resetParallaxTilt = () => {
+            statuesImg.style.transform = "translate3d(0, 0, 0)";
+            chartCard.style.transform = "perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)";
+          };
+
+          featuresRight.addEventListener("pointermove", (e) => applyParallaxTilt(e.clientX, e.clientY));
+          featuresRight.addEventListener("pointerdown", (e) => applyParallaxTilt(e.clientX, e.clientY));
+          featuresRight.addEventListener("pointerleave", resetParallaxTilt);
+          featuresRight.addEventListener(
+            "touchmove",
+            (e) => {
+              if (e.touches[0]) applyParallaxTilt(e.touches[0].clientX, e.touches[0].clientY);
+            },
+            { passive: true }
+          );
+          featuresRight.addEventListener("touchend", resetParallaxTilt, { passive: true });
+        }
+
+        // Swipe left/right across the #about tab area to switch pillars on touch
+        const aboutSection = document.getElementById("about");
+        let aboutSwipeX = null;
+        aboutSection.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches[0]) aboutSwipeX = e.touches[0].clientX;
+          },
+          { passive: true }
+        );
+        aboutSection.addEventListener(
+          "touchend",
+          (e) => {
+            if (aboutSwipeX === null || !e.changedTouches[0]) return;
+            const dx = e.changedTouches[0].clientX - aboutSwipeX;
+            aboutSwipeX = null;
+            if (Math.abs(dx) > 56) {
+              const next = dx < 0 ? (activeTab + 1) % TABS.length : (activeTab - 1 + TABS.length) % TABS.length;
+              setTab(next, true);
+            }
+          },
+          { passive: true }
+        );
+
+        // ---------------------------------------------------------
+        // 5. Render Services, Equipment, Faculty, Plans & Protocols
+        // ---------------------------------------------------------
+        const GYM_SERVICES = [
+          {
+            number: "01",
+            title: "Weight Training",
+            category: "Strength",
+            duration: "60 min floor sessions",
+            summary: "Calibrated free-weight bays with Eleiko plates, custom dumbbells, and coached form checks.",
+            outcome: "Progressive skeletal density and balanced muscular symmetry."
+          },
+          {
+            number: "02",
+            title: "Personal Training",
+            category: "Coaching",
+            duration: "60 min private coaching",
+            summary: "Dedicated 1-on-1 coaching tailored to your biomechanics, schedule, and recovery telemetry.",
+            outcome: "Accelerated technique mastery with zero wasted volume."
+          },
+          {
+            number: "03",
+            title: "Cardio Training",
+            category: "Conditioning",
+            duration: "45 min metabolic block",
+            summary: "Zone-2 aerobic base building and anaerobic threshold intervals on curved walnut slat treadmills.",
+            outcome: "Elevated VO2 max and calm resting heart-rate efficiency."
+          },
+          {
+            number: "04",
+            title: "Strength Training",
+            category: "Strength",
+            duration: "75 min structured lift",
+            summary: "Periodized barbell squat, press, and pull cycles engineered for measurable force output.",
+            outcome: "Verifiable 1RM and work-capacity milestones every 8 weeks."
+          },
+          {
+            number: "05",
+            title: "Bodybuilding",
+            category: "Strength",
+            duration: "65 min hypertrophy split",
+            summary: "Targeted hypertrophy splits utilizing precision cable resistance and plate-loaded machines.",
+            outcome: "Refined muscular definition and joint-friendly volume control."
+          },
+          {
+            number: "06",
+            title: "Functional Training",
+            category: "Conditioning",
+            duration: "50 min studio circuit",
+            summary: "Multi-planar turf sleds, gymnastic rings, kettlebells, and rotational core conditioning.",
+            outcome: "Real-world athleticism, balance, and injury resilience."
+          },
+          {
+            number: "07",
+            title: "Weight Loss Programs",
+            category: "Transformation",
+            duration: "12-week guided track",
+            summary: "12-week fat-loss architecture pairing resistance retention with sustainable calorie deficits.",
+            outcome: "Steady adipose reduction while preserving lean tissue."
+          },
+          {
+            number: "08",
+            title: "Muscle Building Programs",
+            category: "Transformation",
+            duration: "16-week growth block",
+            summary: "Hypertrophy mesocycles integrated with protein timing and progressive mechanical tension.",
+            outcome: "Lean mass accrual backed by bi-weekly body composition reviews."
+          },
+          {
+            number: "09",
+            title: "Fitness Assessment",
+            category: "Coaching",
+            duration: "45 min intake audit",
+            summary: "Comprehensive baseline screening covering mobility, posture, body composition, and grip symmetry.",
+            outcome: "Clear diagnostic roadmap before your first training block."
+          },
+          {
+            number: "10",
+            title: "Diet and Nutrition Guidance",
+            category: "Coaching",
+            duration: "Bi-weekly nutrition sync",
+            summary: "Whole-food Indian and global macro protocols crafted around travel, work, and recovery.",
+            outcome: "Sustainable energy, digestive clarity, and targeted physique fuel."
+          }
+        ];
+
+        const servicesGrid = document.getElementById("services-grid");
+        function attach3DTilt(el) {
+          if (REDUCED_MOTION) return;
+
+          const updateTilt = (clientX, clientY, scaleVal) => {
+            const rect = el.getBoundingClientRect();
+            const px = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+            const py = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+            const nx = px - 0.5;
+            const ny = py - 0.5;
+            el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+            el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+            el.style.setProperty("--glow", "1");
+            el.style.transform = `perspective(900px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg) translateY(-2px) scale(${scaleVal})`;
+          };
+
+          const resetTilt = () => {
+            el.classList.remove("is-touching");
+            el.style.setProperty("--glow", "0");
+            el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)";
+          };
+
+          el.addEventListener("pointermove", (e) => {
+            updateTilt(e.clientX, e.clientY, el.classList.contains("is-touching") ? 0.985 : 1);
+          });
+          el.addEventListener("pointerdown", (e) => {
+            el.classList.add("is-touching");
+            updateTilt(e.clientX, e.clientY, 0.985);
+          });
+          el.addEventListener("pointerup", () => {
+            el.classList.remove("is-touching");
+            if (window.matchMedia("(hover: none)").matches) resetTilt();
+          });
+          el.addEventListener("pointercancel", resetTilt);
+          el.addEventListener("pointerleave", resetTilt);
+        }
+
+        function renderServices(category) {
+          const list = category === "All" ? GYM_SERVICES : GYM_SERVICES.filter((s) => s.category === category);
+          servicesGrid.innerHTML = list
+            .map(
+              (srv, i) => `
+              <article class="service-card ${category === "All" && i === 0 ? "service-card--featured" : ""}">
+                <div>
+                  <div class="service-meta">
+                    <span>${srv.number} · ${srv.category} · ${srv.duration}</span>
+                    <button type="button" class="service-inquire" data-srv-inquire="${srv.title}" aria-label="Inquire about ${srv.title}">↗</button>
+                  </div>
+                  <h3 class="service-title">${srv.title}</h3>
+                  <p class="service-summary">${srv.summary}</p>
+                </div>
+                <p class="service-outcome">Outcome: <span>${srv.outcome}</span></p>
+              </article>`
+            )
+            .join("");
+
+          servicesGrid.querySelectorAll(".service-card").forEach(attach3DTilt);
+          servicesGrid.querySelectorAll("[data-srv-inquire]").forEach((btn) => {
+            btn.addEventListener("click", () => openTourModal(btn.dataset.srvInquire));
+          });
+        }
+
+        renderServices("All");
+        document.querySelectorAll("[data-srv-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-srv-cat]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderServices(btn.dataset.srvCat);
+          });
+        });
+
+        const GYM_EQUIPMENT = [
+          {
+            code: "EQ-01",
+            name: "Treadmills",
+            zone: "Cardio Pavilion",
+            image: IMAGES.cardio,
+            focus: "Aerobic Endurance · Posterior Chain",
+            description: "Hand-crafted walnut and matte-steel slat treadmills offering shock-absorbing stride mechanics and silent drive motors.",
+            spec: "0.5–22 km/h · 15% incline · Slat belt",
+            cues: {
+              hypertrophy: { meta: "20 min · Zone-2 Incline 5% · Nasal Cadence", text: "Maintain tall thoracic posture and midfoot strike at 130–145 bpm after lower-body lifting." },
+              strength: { meta: "10×15s Sprints · 45s Rest · 10% Incline", text: "Explosive posterior chain drive with upright arm swing for anaerobic power development." },
+              mobility: { meta: "15 min · 3.8 km/h · 2% Grade", text: "Slow heel-to-toe ankle articulation and rhythmic hip extension for active recovery days." }
+            }
+          },
+          {
+            code: "EQ-02",
+            name: "Dumbbells",
+            zone: "Free Weights",
+            image: IMAGES.hero,
+            focus: "Unilateral Stabilization · Full Body",
+            description: "Precision-knurled matte urethane dumbbells from 2 kg to 50 kg seated on solid dark-olive oak racks.",
+            spec: "2 kg – 50 kg · 2 kg increments",
+            cues: {
+              hypertrophy: { meta: "3–4 Sets × 10–12 Reps · Tempo 3-1-1", text: "Control the 3-second eccentric lowering phase and pause cleanly at full stretch." },
+              strength: { meta: "4 Sets × 6–8 Reps · 2 min Rest", text: "Brace ribs down, stack wrists over elbows, and drive forcefully through balanced footing." },
+              mobility: { meta: "3 Sets × 8/Side · Tempo 4-2-1", text: "Light unilateral offset presses and Romanian deadlifts to restore left-right symmetry." }
+            }
+          },
+          {
+            code: "EQ-03",
+            name: "Barbells",
+            zone: "Free Weights",
+            image: IMAGES.coaching,
+            focus: "Compound Strength · Olympic Lifts",
+            description: "Calibrated 20 kg and 15 kg Olympic competition bars with brushed bronze sleeves and needle-bearing rotation.",
+            spec: "28 mm shaft · 215,000 PSI steel",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 8–10 Reps · RPE 8", text: "Keep bar path vertical over midfoot with controlled breathing between repetitions." },
+              strength: { meta: "5 Sets × 3–5 Reps @ RPE 8.5 · 3 min Rest", text: "Create 360-degree intra-abdominal brace before un-racking and drive smoothly off the floor." },
+              mobility: { meta: "3 Sets × 6 Reps · Pause 2s at Bottom", text: "Tempo overhead or front-rack squats opening thoracic spine and ankle dorsiflexion." }
+            }
+          },
+          {
+            code: "EQ-04",
+            name: "Bench Press",
+            zone: "Free Weights",
+            image: IMAGES.strength,
+            focus: "Pectorals · Anterior Deltoids · Triceps",
+            description: "Competition-grade flat and multi-angle benches upholstered in warm cream full-grain leather with safety spotter arms.",
+            spec: "7-position backrest · 450 kg rating",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 8–12 Reps · 1s Chest Pause", text: "Depress shoulder blades into the cream leather pad and keep elbows tucked at 45 degrees." },
+              strength: { meta: "5 Sets × 4 Reps @ RPE 8 · Spotter Arms Set", text: "Drive heels into the travertine floor to stabilize the torso throughout peak force output." },
+              mobility: { meta: "3 Sets × 10 Reps · Full Scapular Glide", text: "Light incline angles (30°) paired with deep chest expansion and smooth lockout control." }
+            }
+          },
+          {
+            code: "EQ-05",
+            name: "Smith Machine",
+            zone: "Plate & Cable Suite",
+            image: IMAGES.smith,
+            focus: "Guided Squats · Presses · Split Squats",
+            description: "Counter-balanced linear bearing vertical track enabling controlled overload through stabilized barbell paths.",
+            spec: "0 kg counterbalance · Linear bearings",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 10–15 Reps · Tempo 3-1-1", text: "Set feet slightly forward on squats or split squats to isolate quadriceps and glutes safely." },
+              strength: { meta: "4 Sets × 6 Reps · Pin Stops Engaged", text: "Use precision safety stops for controlled heavy incline presses and pin squats." },
+              mobility: { meta: "3 Sets × 10/Side · Deep Split Squat", text: "Guided stability allows full knee-over-toe ankle range without balance fatigue." }
+            }
+          },
+          {
+            code: "EQ-06",
+            name: "Cable Machines",
+            zone: "Plate & Cable Suite",
+            image: IMAGES.cardio,
+            focus: "Constant-Tension Hypertrophy · Core",
+            description: "Dual adjustable pulley towers finished in dark olive powder coat for seamless rotational, push, and pull arcs.",
+            spec: "2:1 pulley ratio · Dual 95 kg stacks",
+            cues: {
+              hypertrophy: { meta: "3–4 Sets × 12–15 Reps · Constant Tension", text: "Align pulley height directly with muscle fiber angle for zero dead-zone resistance." },
+              strength: { meta: "4 Sets × 8 Reps · Anti-Rotation Core", text: "Heavy Pallof presses and single-arm rows bracing against multi-planar torque." },
+              mobility: { meta: "3 Sets × 12 Reps · Smooth Arc", text: "Controlled external rotations and face pulls restoring balanced shoulder mechanics." }
+            }
+          },
+          {
+            code: "EQ-07",
+            name: "Leg Press",
+            zone: "Plate & Cable Suite",
+            image: IMAGES.legPress,
+            focus: "Quadriceps · Glutes · Hamstrings",
+            description: "45-degree linear sled carriage engineered for deep hip flexion and lumbar-supported lower-body development.",
+            spec: "45° carriage · Oversized footplate",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 12–15 Reps · 2s Eccentric", text: "Keep pelvis anchored flat against the seat pad; avoid locking knees forcefully at top." },
+              strength: { meta: "4 Sets × 6–8 Reps · Calibrated Plates", text: "Grip side handles tightly to lock lower back in neutral during heavy concentric drive." },
+              mobility: { meta: "3 Sets × 12 Reps · Single-Leg Focus", text: "Low foot placement with full controlled ankle bend and smooth pause at depth." }
+            }
+          },
+          {
+            code: "EQ-08",
+            name: "Lat Pulldown",
+            zone: "Plate & Cable Suite",
+            image: IMAGES.latPulldown,
+            focus: "Latissimus Dorsi · Scapular Retractors",
+            description: "Ergonomic thigh-pad vertical pull station with custom wide, neutral, and mag-grip walnut attachments.",
+            spec: "120 kg stack · Micro-load pin",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 10–12 Reps · 1s Chest Squeeze", text: "Initiate each rep by depressing shoulders down before bending elbows toward the ribs." },
+              strength: { meta: "4 Sets × 6–8 Reps · Neutral Mag Grip", text: "Lock thigh rollers snug and maintain a slight 15-degree torso lean without swinging." },
+              mobility: { meta: "3 Sets × 12 Reps · Full Overhead Reach", text: "Allow gentle upward scapular stretch at top of every repetition for ribcage expansion." }
+            }
+          },
+          {
+            code: "EQ-09",
+            name: "Chest Press",
+            zone: "Plate & Cable Suite",
+            image: IMAGES.chestPress,
+            focus: "Sternal & Clavicular Pectorals",
+            description: "Converging independent-arm press matching natural scapular motion for zero shoulder impingement.",
+            spec: "Converging dual axis · Gas seat",
+            cues: {
+              hypertrophy: { meta: "4 Sets × 10–12 Reps · Converging Squeeze", text: "Adjust gas seat so walnut handles align with mid-chest and push cleanly inward along arc." },
+              strength: { meta: "4 Sets × 6–8 Reps · Independent Arms", text: "Drive evenly through both palms while keeping shoulders pressed firmly back into cushion." },
+              mobility: { meta: "3 Sets × 12 Reps · Alternated Single Arm", text: "Keep opposite shoulder retracted to train clean serratus reach without torso twist." }
+            }
+          },
+          {
+            code: "EQ-10",
+            name: "Functional Training Equipment",
+            zone: "Functional Atelier",
+            image: IMAGES.atelier,
+            focus: "Power · Agility · Mobility Flow",
+            description: "20-meter olive turf track outfitted with competition kettlebells, birch gymnastic rings, plyo boxes, and battle ropes.",
+            spec: "20 m turf · Kettlebells 4–32 kg",
+            cues: {
+              hypertrophy: { meta: "4 Rounds · Rings + Kettlebell Supersets", text: "Ring push-ups paired with crisp kettlebell goblet squats and 20 m sled pushes." },
+              strength: { meta: "5 Sets × 5 Heavy Swings + Carries", text: "Snappy hip hinge on competition kettlebells followed by tall-posture farmers walks." },
+              mobility: { meta: "15 min Flow · Ring Hangs & Turf Lunges", text: "Decompress the spine on birch gymnastic rings and flow through deep world's-greatest stretches." }
+            }
+          }
+        ];
+
+        const equipmentGrid = document.getElementById("equipment-grid");
+        let activeEqCode = GYM_EQUIPMENT[0].code;
+        let activeEqMode = "hypertrophy";
+
+        function updateEqCueBox(eq) {
+          const cue = eq.cues[activeEqMode];
+          document.getElementById("eq-cue-meta").textContent = cue.meta;
+          document.getElementById("eq-cue-text").textContent = cue.text;
+        }
+
+        function openEqModal(code) {
+          const eq = GYM_EQUIPMENT.find((x) => x.code === code);
+          if (!eq) return;
+          activeEqCode = eq.code;
+          document.getElementById("eq-modal-kicker").textContent = `${eq.code} · ${eq.zone}`;
+          document.getElementById("eq-modal-title").textContent = eq.name;
+          document.getElementById("eq-modal-desc").textContent = eq.description;
+          document.getElementById("eq-modal-focus").textContent = eq.focus;
+          document.getElementById("eq-modal-spec").textContent = eq.spec;
+          document.getElementById("eq-modal-media").innerHTML =
+            `<img src="${eq.image}" alt="${eq.name}" referrerPolicy="no-referrer" />`;
+          updateEqCueBox(eq);
+          eqModal.classList.add("is-open");
+        }
+
+        function stepEqModal(dir) {
+          const idx = GYM_EQUIPMENT.findIndex((x) => x.code === activeEqCode);
+          const nextIdx = (idx + dir + GYM_EQUIPMENT.length) % GYM_EQUIPMENT.length;
+          openEqModal(GYM_EQUIPMENT[nextIdx].code);
+        }
+
+        document.getElementById("eq-prev-btn").addEventListener("click", () => stepEqModal(-1));
+        document.getElementById("eq-next-btn").addEventListener("click", () => stepEqModal(1));
+        document.getElementById("eq-book-btn").addEventListener("click", () => {
+          const eq = GYM_EQUIPMENT.find((x) => x.code === activeEqCode);
+          eqModal.classList.remove("is-open");
+          openTourModal(eq ? `Equipment Intro: ${eq.name}` : "Personal Training");
+        });
+
+        document.querySelectorAll("[data-eq-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeEqMode = btn.dataset.eqMode;
+            document.querySelectorAll("[data-eq-mode]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const eq = GYM_EQUIPMENT.find((x) => x.code === activeEqCode);
+            if (eq) updateEqCueBox(eq);
+          });
+        });
+
+        // Swipe left/right inside Equipment Modal on touch devices
+        const eqModalPanel = document.getElementById("eq-modal-panel");
+        let eqSwipeX = null;
+        eqModalPanel.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches[0]) eqSwipeX = e.touches[0].clientX;
+          },
+          { passive: true }
+        );
+        eqModalPanel.addEventListener(
+          "touchend",
+          (e) => {
+            if (eqSwipeX === null || !e.changedTouches[0]) return;
+            const dx = e.changedTouches[0].clientX - eqSwipeX;
+            eqSwipeX = null;
+            if (Math.abs(dx) > 48) stepEqModal(dx < 0 ? 1 : -1);
+          },
+          { passive: true }
+        );
+
+        function renderEquipment(zone) {
+          const list = zone === "All" ? GYM_EQUIPMENT : GYM_EQUIPMENT.filter((e) => e.zone === zone);
+          equipmentGrid.innerHTML = list
+            .map(
+              (eq) => `
+              <article class="tilt-card equipment-card" data-eq-code="${eq.code}">
+                <div class="card-media">
+                  <img src="${eq.image}" alt="${eq.name} at Studio Shakti" referrerPolicy="no-referrer" />
+                </div>
+                <div class="card-body">
+                  <div>
+                    <div class="card-kicker">${eq.code} · ${eq.zone}</div>
+                    <h3 class="card-title">${eq.name}</h3>
+                    <p class="card-text">${eq.description}</p>
+                  </div>
+                  <div class="card-foot">
+                    <span>${eq.spec}</span>
+                    <span class="card-foot-action">Inspect</span>
+                  </div>
+                </div>
+              </article>`
+            )
+            .join("");
+
+          equipmentGrid.querySelectorAll(".equipment-card").forEach((card) => {
+            attach3DTilt(card);
+            card.addEventListener("click", () => openEqModal(card.dataset.eqCode));
+          });
+        }
+
+        renderEquipment("All");
+        document.querySelectorAll("[data-eq-zone]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-eq-zone]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderEquipment(btn.dataset.eqZone);
+          });
+        });
+
+        // Faculty & Transformations
+        const TRAINERS = [
+          {
+            name: "Aarav Rathore",
+            role: "Head of Strength & Biomechanics",
+            meta: "12 Years · CSCS · Precision Nutrition L2",
+            bio: "Former national strength coach blending anatomical precision with sustainable progressive overload.",
+            focus: "Powerlifting, Hypertrophy & Structural Alignment",
+            image: IMAGES.coaching
+          },
+          {
+            name: "Meera Devgan",
+            role: "Director of Functional Longevity",
+            meta: "9 Years · SFG II · FMS Level 2",
+            bio: "Designs resilient movement systems that pair athletic power with calm joint articulation.",
+            focus: "Mobility Architecture, Kettlebells & Conditioning",
+            image: IMAGES.atelier
+          },
+          {
+            name: "Kabir Malhotra",
+            role: "Lead Physique & Metabolic Specialist",
+            meta: "10 Years · ACE Certified · Sports Nutritionist",
+            bio: "Guides executive and competitive members through measurable physique transformations without burnout.",
+            focus: "Body Recomposition, Bodybuilding & Metabolic Prep",
+            image: IMAGES.strength
+          }
+        ];
+
+        const facultyGrid = document.getElementById("faculty-grid");
+        facultyGrid.innerHTML = TRAINERS.map(
+          (tr) => `
+          <article class="tilt-card">
+            <div class="card-media">
+              <img src="${tr.image}" alt="${tr.name}" referrerPolicy="no-referrer" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-kicker">${tr.meta}</div>
+                <h3 class="card-title">${tr.name}</h3>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--forest); font-weight: 500">${tr.role}</p>
+                <p class="card-text">${tr.bio}</p>
+              </div>
+              <div class="card-foot">
+                <span>Focus: ${tr.focus}</span>
+              </div>
+            </div>
+          </article>`
+        ).join("");
+        facultyGrid.querySelectorAll(".tilt-card").forEach(attach3DTilt);
+
+        const TRANSFORMATIONS = [
+          {
+            title: "Rhea Kapoor · 16-Week Recomposition",
+            caption: "Shifted from chronic lower-back stiffness to pain-free deadlifts and sustained metabolic energy.",
+            metric: "−11.4 kg fat mass · +3.2 kg lean muscle in 16 weeks",
+            image: IMAGES.coaching
+          },
+          {
+            title: "Vikramjit Sen · 12-Week Strength Cycle",
+            caption: "Rebuilt aerobic capacity and upper-body strength with 3 weekly coached strength sessions.",
+            metric: "+45 kg deadlift · Resting HR 68 → 54 bpm in 12 weeks",
+            image: IMAGES.strength
+          }
+        ];
+
+        document.getElementById("transformations-strip").innerHTML = TRANSFORMATIONS.map(
+          (t) => `
+          <article class="transform-card">
+            <div class="transform-media">
+              <img src="${t.image}" alt="${t.title}" referrerPolicy="no-referrer" />
+            </div>
+            <div class="transform-body">
+              <div>
+                <div class="card-kicker">Member Transformation</div>
+                <h3 class="card-title" style="font-size: 22px">${t.title}</h3>
+                <p class="card-text">${t.caption}</p>
+              </div>
+              <div class="transform-metric">${t.metric}</div>
+            </div>
+          </article>`
+        ).join("");
+
+        // Membership Plans
+        const PLANS = [
+          {
+            name: "Monthly Sanctuary",
+            duration: "1 Month",
+            days: "30 days",
+            price: "₹6,500",
+            tagline: "Flexible full-club access with foundational assessment",
+            featured: false,
+            facilities: [
+              "Full access to Strength Suite & Cardio Pavilion",
+              "1 Baseline Fitness & Mobility Assessment",
+              "Locker, herbal towel service & rainfall showers",
+              "Member Portal workout & nutrition tracking"
+            ]
+          },
+          {
+            name: "Quarterly Equilibrium",
+            duration: "3 Months",
+            days: "90 days",
+            price: "₹17,500",
+            tagline: "90-day structured progression with coach check-ins",
+            featured: false,
+            facilities: [
+              "All Monthly Sanctuary privileges included",
+              "Customized 12-week Workout & Diet Protocol",
+              "Monthly InBody composition & strength review",
+              "2 Guest passes per quarter"
+            ]
+          },
+          {
+            name: "Half-Yearly Ascent",
+            duration: "6 Months",
+            days: "180 days",
+            price: "₹32,000",
+            tagline: "Six months of guided transformation & priority coaching",
+            featured: true,
+            facilities: [
+              "All Quarterly privileges included",
+              "4 Private Personal Training sessions",
+              "Bi-weekly nutritionist macro calibration",
+              "Unlimited Functional Atelier group flow sessions"
+            ]
+          },
+          {
+            name: "Annual Patron",
+            duration: "12 Months",
+            days: "365 days",
+            price: "₹58,000",
+            tagline: "Year-round bespoke performance, recovery & concierge care",
+            featured: false,
+            facilities: [
+              "Unlimited club, atelier & recovery lounge access",
+              "12 Private Personal Training sessions annually",
+              "Quarterly blood-marker-informed nutrition sync",
+              "Complimentary freeze up to 30 days & 12 guest passes"
+            ]
+          }
+        ];
+
+        const plansGrid = document.getElementById("plans-grid");
+        plansGrid.innerHTML = PLANS.map(
+          (p) => `
+          <article class="plan-card ${p.featured ? "plan-card--featured" : ""}">
+            <div>
+              <div class="plan-top-meta">
+                <span>${p.duration}</span>
+                ${p.featured ? `<span style="text-transform: uppercase; letter-spacing: 0.1em; color: var(--cream)">Most Chosen</span>` : ""}
+              </div>
+              <h3 class="plan-name">${p.name}</h3>
+              <p class="plan-tagline">${p.tagline}</p>
+
+              <div class="plan-price-row" style="margin-top: 18px">
+                <span class="plan-price">${p.price}</span>
+                <span class="plan-period">/ ${p.days}</span>
+              </div>
+
+              <ul class="plan-list" style="margin-top: 20px">
+                ${p.facilities.map((f) => `<li><span aria-hidden="true">✓</span><span>${f}</span></li>`).join("")}
+              </ul>
+            </div>
+
+            <button type="button" class="plan-cta" data-join-plan="${p.name} (${p.price})">Join Now</button>
+          </article>`
+        ).join("");
+
+        plansGrid.querySelectorAll(".plan-card").forEach(attach3DTilt);
+        plansGrid.querySelectorAll("[data-join-plan]").forEach((btn) => {
+          btn.addEventListener("click", () => openTourModal(btn.dataset.joinPlan));
+        });
+
+        // Member Protocols Modal Data
+        const WORKOUT_PROTOCOLS = [
+          {
+            title: "Foundation Structural Strength",
+            meta: "Beginner · 8 Weeks · 3 Days/Wk · Coach Aarav Rathore",
+            body: "Day 1 (Mon): Goblet Squat 3x10, DB Bench Press 3x10, Lat Pulldown 3x12, Deadbug 3x10.\nDay 2 (Wed): Romanian Deadlift 3x10, Overhead DB Press 3x10, Cable Row 3x12, Plank 3x45s.\nDay 3 (Fri): Leg Press 3x12, Incline Push-Up 3x10, Split Squat 3x8/side, Farmers Carry 3x30m."
+          },
+          {
+            title: "Metabolic Precision Conditioning",
+            meta: "Weight Loss · 12 Weeks · 4 Days/Wk · Coach Meera Devgan",
+            body: "Mon: Upper Pull/Push Superset + 20m Zone-2 Treadmill.\nTue: Functional Turf Sled + Kettlebell Swings 5x15.\nThu: Lower Compound Lifts + 12x30s Sprint Intervals.\nSat: Full-Body Mobility & 40m Steady-State Incline Walk."
+          },
+          {
+            title: "Classic Hypertrophy Architecture",
+            meta: "Muscle Building · 12 Weeks · 5 Days/Wk · Coach Kabir Malhotra",
+            body: "Mon: Upper Strength (Bench 4x6, Weighted Pull-Up 4x8).\nTue: Lower Hypertrophy (Squat 4x8, RDL 3x10, Leg Press 3x12).\nThu: Push Focus (Incline DB 4x10, Cable Fly 3x15).\nFri: Pull Focus (Lat Pulldown 4x10, Row 4x10)."
+          },
+          {
+            title: "Barbell Force Periodization",
+            meta: "Strength Training · 10 Weeks · 4 Days/Wk · Coach Aarav Rathore",
+            body: "Day 1: Back Squat 5x3 @ RPE 8, Pause Squat 3x5.\nDay 2: Competition Bench 5x4 @ RPE 8, Weighted Dips 3x8.\nDay 4: Conventional Deadlift 4x3 @ RPE 8, Pendlay Row 4x6.\nDay 5: Overhead Press 4x5, Front Squat 3x6."
+          }
+        ];
+
+        const DIET_PROTOCOLS = [
+          {
+            title: "Lean Recomposition Protocol",
+            meta: "1,950 kcal · 150g Protein · 185g Carbs · 62g Fats",
+            body: "07:30: 3 whole eggs + 3 whites, sourdough toast, avocado.\n13:00: 180g grilled chicken/paneer tikka, 150g basmati rice, raita.\n17:00: 1 banana + 15g roasted almonds.\n20:30: 180g tandoori fish/tofu, broccoli & quinoa."
+          },
+          {
+            title: "Clean Hypertrophy Surplus",
+            meta: "2,850 kcal · 185g Protein · 350g Carbs · 78g Fats",
+            body: "08:00: Rolled oats 80g, whey isolate, chia seeds & berries.\n13:00: 220g chicken/soya, 250g rice, dal tadka & greens.\n17:30: Whey shake + 2 dates + rice cakes.\n21:00: 200g grilled salmon/paneer, sweet potato mash."
+          },
+          {
+            title: "Vitality & Metabolic Balance",
+            meta: "2,300 kcal · 140g Protein · 260g Carbs · 75g Fats",
+            body: "08:00: Moong dal chilla with paneer filling & mint chutney.\n13:00: Quinoa millet bowl, roasted chickpeas, olive oil.\n17:00: Greek yogurt with walnuts & pomegranate.\n20:00: Clear vegetable broth, herb chicken/tofu."
+          },
+          {
+            title: "Hardgainer Clean Mass Fuel",
+            meta: "3,350 kcal · 195g Protein · 430g Carbs · 95g Fats",
+            body: "08:00: 4 eggs, 2 multigrain rotis, peanut butter banana smoothie.\n12:30: 220g protein, 300g rice, ghee dal & salad.\n16:30: 80g oats + honey + whey.\n20:30: 220g protein, mashed potatoes & avocado salad."
+          }
+        ];
+
+        const portalGrid = document.getElementById("portal-grid");
+        function renderProtocols(kind) {
+          const list = kind === "diets" ? DIET_PROTOCOLS : WORKOUT_PROTOCOLS;
+          portalGrid.innerHTML = list
+            .map(
+              (item) => `
+              <div class="portal-card">
+                <div class="portal-card-meta">${item.meta}</div>
+                <h4>${item.title}</h4>
+                <p>${item.body}</p>
+              </div>`
+            )
+            .join("");
+        }
+        renderProtocols("workouts");
+
+        document.querySelectorAll("[data-proto-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-proto-tab]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderProtocols(btn.dataset.protoTab);
+          });
+        });
+
+        // ---------------------------------------------------------
+        // 6. Hand-Written WebGL Torn-Paper Shader (Kept Intact)
+        // ---------------------------------------------------------
+        const VERT_SRC = `
+          attribute vec2 a_pos;
+          varying vec2 v_uv;
+          void main() {
+            v_uv = a_pos * 0.5 + 0.5;
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+          }
+        `;
+
+        const FRAG_SRC = `
+          precision highp float;
+          varying vec2 v_uv;
+
+          uniform vec2 u_res;
+          uniform float u_time;
+          uniform float u_open;
+          uniform int u_mode; // 0 = hero courtyard -> strength suite, 1 = sanctuary day -> twilight
+
+          uniform sampler2D u_texTop;
+          uniform sampler2D u_texUnder;
+          uniform float u_aspectTop;
+          uniform float u_aspectUnder;
+
+          uniform vec2 u_pointer;
+          uniform vec2 u_cursor;
+          uniform float u_cursorActive;
+          uniform vec4 u_tears[18];
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+          }
+
+          float fbm3(vec2 p) {
+            float v = 0.0;
+            v += 0.55 * vnoise(p);
+            v += 0.30 * vnoise(p * 2.03 + 3.1);
+            v += 0.15 * vnoise(p * 4.17 + 7.4);
+            return v;
+          }
+
+          float smax(float a, float b, float k) {
+            float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+            return mix(a, b, h) + k * h * (1.0 - h);
+          }
+
+          vec2 coverUv(vec2 uv, float texAspect, float canvasAspect, float zoom, vec2 offset) {
+            vec2 scale = vec2(1.0);
+            if (canvasAspect > texAspect) {
+              scale.y = texAspect / canvasAspect;
+            } else {
+              scale.x = canvasAspect / texAspect;
+            }
+            return (uv - 0.5) * scale / zoom + 0.5 + offset;
+          }
+
+          void main() {
+            float canvasAspect = u_res.x / max(1.0, u_res.y);
+            vec2 p = vec2((v_uv.x - 0.5) * canvasAspect, v_uv.y - 0.5);
+
+            float field = -1.0;
+            vec2 holeCenter = vec2(0.06, 0.04);
+
+            if (u_mode == 0) {
+              if (u_open > 0.001) {
+                vec2 d = p - holeCenter;
+                d.x /= 0.92;
+                float baseNoise = (fbm3(p * 3.8 + 1.7) - 0.5) * 0.16;
+                field = (0.245 * u_open) - length(d) + baseNoise;
+              }
+            } else {
+              float splitTarget = 0.08 * canvasAspect;
+              float splitStart = 0.62 * canvasAspect;
+              float splitX = mix(splitStart, splitTarget, u_open) - p.y * 0.14;
+              float splitNoise = (fbm3(vec2(p.y * 2.6, 3.4)) - 0.5) * 0.34;
+              field = (p.x - splitX) + splitNoise;
+            }
+
+            if (u_cursorActive > 0.5) {
+              float curField = 0.075 - length(p - u_cursor);
+              field = smax(field, curField, 0.045);
+            }
+
+            for (int i = 0; i < 18; i++) {
+              vec4 t = u_tears[i];
+              if (t.z > 0.001 && t.w < 1.0) {
+                float grow = smoothstep(0.0, 0.07, t.w);
+                float fade = 1.0 - smoothstep(0.07, 1.0, t.w);
+                float r = t.z * grow * fade;
+                if (r > 0.001) {
+                  float tf = r - length(p - t.xy);
+                  field = smax(field, tf, 0.045);
+                }
+              }
+            }
+
+            float edgeNoise =
+              (vnoise(p * 13.0) - 0.5) * 2.0 * 0.05 +
+              (vnoise(p * 42.0 + 7.1) - 0.5) * 2.0 * 0.022 +
+              (vnoise(p * 120.0 + 19.3) - 0.5) * 2.0 * 0.006;
+            field += edgeNoise;
+
+            // Top paper sheet
+            float driftX = sin(u_time * 6.2831853 / 120.0) * 0.012;
+            vec2 flow = vec2(
+              vnoise(v_uv * 3.5 + u_time * 0.025) - 0.5,
+              vnoise(v_uv * 3.5 + 9.2 - u_time * 0.02) - 0.5
+            ) * 0.005;
+            vec2 topOffset = vec2(driftX, 0.0) + flow + u_pointer * 0.006;
+            vec2 topUv = coverUv(v_uv, u_aspectTop, canvasAspect, 1.06, topOffset);
+            vec3 topCol = texture2D(u_texTop, clamp(topUv, 0.0, 1.0)).rgb;
+
+            // Underlying gym reveal
+            float underZoom = (u_mode == 0) ? 1.08 : 1.05;
+            float underShift = (u_mode == 0) ? 0.016 : 0.012;
+            vec2 underUv = coverUv(v_uv, u_aspectUnder, canvasAspect, underZoom, -u_pointer * underShift);
+            vec3 underCol = texture2D(u_texUnder, clamp(underUv, 0.0, 1.0)).rgb;
+
+            // Inside rim shadow 42% -> 100%
+            float rimShade = mix(0.42, 1.0, smoothstep(0.0, 0.075, max(field, 0.0)));
+            vec3 insideCol = underCol * rimShade;
+
+            // Warm Cream / Linen torn paper fibres & lifted lip
+            float distOut = max(-field, 0.0);
+            float coreW = mix(0.007, 0.023, vnoise(p * 28.0 + 4.3));
+            float fibre = vnoise(p * 220.0);
+            vec3 coreCol = vec3(0.961, 0.945, 0.910) * mix(0.94, 1.01, fibre);
+            coreCol *= mix(0.84, 1.0, smoothstep(0.0, 0.0035, distOut));
+
+            float lipDist = max(distOut - coreW, 0.0);
+            float lipBand = exp(-lipDist / 0.022) * (1.0 - smoothstep(0.045, 0.055, lipDist));
+            float lipHighlight = smoothstep(0.006, 0.0, lipDist) * 0.06;
+            vec3 paperCol = topCol * (1.0 - 0.13 * lipBand) + vec3(lipHighlight);
+
+            float coreMask = 1.0 - smoothstep(coreW - 0.0022, coreW + 0.0018, distOut);
+            vec3 outsideCol = mix(paperCol, coreCol, coreMask);
+
+            float holeMask = smoothstep(-0.0015, 0.0015, field);
+            vec3 color = mix(outsideCol, insideCol, holeMask);
+
+            // Film grain +-0.9%
+            float grain = (hash21(v_uv * u_res + fract(u_time * 37.0) * 120.0) - 0.5) * 0.018;
+            color = clamp(color + grain, 0.0, 1.0);
+
+            gl_FragColor = vec4(color, 1.0);
+          }
+        `;
+
+        function loadImage(src) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = src;
+          });
+        }
+
+        function compileShader(gl, type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(s));
+            return null;
+          }
+          return s;
+        }
+
+        function createTexture(gl, img) {
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          return tex;
+        }
+
+        function quarticOutOvershoot(t) {
+          if (t >= 1) return 1;
+          if (t <= 0) return 0;
+          const inv = 1 - t;
+          const base = 1 - inv * inv * inv * inv;
+          const overshoot = Math.sin(t * Math.PI) * Math.pow(1 - t, 1.4) * 0.085;
+          return base + overshoot;
+        }
+
+        function initTearCanvas(canvas, mode, textures, options) {
+          const gl = canvas.getContext("webgl", { alpha: false, antialias: false, premultipliedAlpha: false });
+          if (!gl) return;
+
+          const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+          const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+          if (!vs || !fs) return;
+
+          const prog = gl.createProgram();
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+          gl.useProgram(prog);
+
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+          const aPos = gl.getAttribLocation(prog, "a_pos");
+          gl.enableVertexAttribArray(aPos);
+          gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+          const loc = {
+            res: gl.getUniformLocation(prog, "u_res"),
+            time: gl.getUniformLocation(prog, "u_time"),
+            open: gl.getUniformLocation(prog, "u_open"),
+            mode: gl.getUniformLocation(prog, "u_mode"),
+            texTop: gl.getUniformLocation(prog, "u_texTop"),
+            texUnder: gl.getUniformLocation(prog, "u_texUnder"),
+            aspectTop: gl.getUniformLocation(prog, "u_aspectTop"),
+            aspectUnder: gl.getUniformLocation(prog, "u_aspectUnder"),
+            pointer: gl.getUniformLocation(prog, "u_pointer"),
+            cursor: gl.getUniformLocation(prog, "u_cursor"),
+            cursorActive: gl.getUniformLocation(prog, "u_cursorActive"),
+            tears: gl.getUniformLocation(prog, "u_tears")
+          };
+
+          const texTop = createTexture(gl, textures.top);
+          const texUnder = createTexture(gl, textures.under);
+
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texTop);
+          gl.uniform1i(loc.texTop, 0);
+
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, texUnder);
+          gl.uniform1i(loc.texUnder, 1);
+
+          gl.uniform1i(loc.mode, mode);
+          gl.uniform1f(loc.aspectTop, textures.top.width / textures.top.height);
+          gl.uniform1f(loc.aspectUnder, textures.under.width / textures.under.height);
+
+          const tears = [];
+          const tearArray = new Float32Array(18 * 4);
+          let pointerNorm = { x: 0, y: 0 };
+          let pointerSmooth = { x: 0, y: 0 };
+          let cursorPos = { x: 0, y: 0 };
+          let cursorActive = false;
+          let lastTearPos = null;
+
+          function toAspectCoords(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const nx = (clientX - rect.left) / Math.max(1, rect.width);
+            const ny = 1 - (clientY - rect.top) / Math.max(1, rect.height);
+            const aspect = rect.width / Math.max(1, rect.height);
+            return {
+              ax: (nx - 0.5) * aspect,
+              ay: ny - 0.5,
+              px: nx - 0.5,
+              py: ny - 0.5
+            };
+          }
+
+          function pushTear(ax, ay, radius, duration) {
+            if (REDUCED_MOTION) return;
+            tears.unshift({ x: ax, y: ay, r: radius, born: performance.now(), dur: duration });
+            if (tears.length > 18) tears.length = 18;
+          }
+
+          function spawnRipple(clientX, clientY) {
+            if (REDUCED_MOTION || !options.rippleLayer) return;
+            const rect = canvas.getBoundingClientRect();
+            const ripple = document.createElement("span");
+            ripple.className = "touch-ripple";
+            ripple.style.left = clientX - rect.left + "px";
+            ripple.style.top = clientY - rect.top + "px";
+            options.rippleLayer.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 750);
+          }
+
+          let lastRippleAt = 0;
+          function handleTearAt(clientX, clientY, isTouch, isTap) {
+            if (options.onFirstMove) options.onFirstMove();
+            const c = toAspectCoords(clientX, clientY);
+            pointerNorm.x = c.px;
+            pointerNorm.y = c.py;
+            cursorPos.x = c.ax;
+            cursorPos.y = c.ay;
+            cursorActive = true;
+
+            const now = performance.now();
+            if (isTap) {
+              lastTearPos = { x: c.ax, y: c.ay };
+              pushTear(c.ax, c.ay, isTouch ? 0.145 : 0.165, isTouch ? options.tearMs + 600 : 4200);
+              spawnRipple(clientX, clientY);
+              lastRippleAt = now;
+              return;
+            }
+
+            const stepThreshold = isTouch ? 0.042 : 0.055;
+            const minR = isTouch ? 0.105 : 0.085;
+            const dur = isTouch ? options.tearMs + 500 : options.tearMs;
+            if (!lastTearPos) {
+              lastTearPos = { x: c.ax, y: c.ay };
+              pushTear(c.ax, c.ay, minR + Math.random() * 0.03, dur);
+            } else {
+              const dist = Math.hypot(c.ax - lastTearPos.x, c.ay - lastTearPos.y);
+              if (dist >= stepThreshold) {
+                lastTearPos = { x: c.ax, y: c.ay };
+                pushTear(c.ax, c.ay, minR + Math.random() * 0.03, dur);
+                if (isTouch && now - lastRippleAt > 180) {
+                  spawnRipple(clientX, clientY);
+                  lastRippleAt = now;
+                }
+              }
+            }
+          }
+
+          canvas.addEventListener("pointerdown", (e) => {
+            if (e.pointerType === "touch") return;
+            handleTearAt(e.clientX, e.clientY, false, true);
+          });
+
+          canvas.addEventListener("pointermove", (e) => {
+            if (e.pointerType === "touch") return;
+            handleTearAt(e.clientX, e.clientY, false, false);
+          });
+
+          canvas.addEventListener(
+            "touchstart",
+            (e) => {
+              if (e.touches[0]) {
+                handleTearAt(e.touches[0].clientX, e.touches[0].clientY, true, true);
+              }
+            },
+            { passive: true }
+          );
+
+          canvas.addEventListener(
+            "touchmove",
+            (e) => {
+              if (e.touches[0]) {
+                handleTearAt(e.touches[0].clientX, e.touches[0].clientY, true, false);
+              }
+            },
+            { passive: true }
+          );
+
+          canvas.addEventListener("pointerup", (e) => {
+            if (e.pointerType === "touch") return;
+            lastTearPos = null;
+          });
+
+          canvas.addEventListener("pointercancel", (e) => {
+            if (e.pointerType === "touch") return;
+            cursorActive = false;
+            lastTearPos = null;
+          });
+
+          canvas.addEventListener("pointerleave", (e) => {
+            if (e.pointerType === "touch") return;
+            cursorActive = false;
+            lastTearPos = null;
+          });
+
+          const endTouchTear = () => {
+            cursorActive = false;
+            lastTearPos = null;
+          };
+          canvas.addEventListener("touchend", endTouchTear, { passive: true });
+          canvas.addEventListener("touchcancel", endTouchTear, { passive: true });
+
+          if (options.lockBtn) {
+            options.lockBtn.addEventListener("click", () => {
+              const locked = canvas.classList.toggle("is-free-drag");
+              options.lockBtn.setAttribute("aria-pressed", String(locked));
+              options.lockBtn.textContent = locked ? "Free-Drag Tear: On" : "Free-Drag Tear: Off";
+            });
+          }
+
+          let visibleOnScreen = false;
+          let rafId = null;
+          let openedAt = null;
+          let started = false;
+
+          function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+            const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width = w;
+              canvas.height = h;
+            }
+            gl.viewport(0, 0, canvas.width, canvas.height);
+          }
+
+          function drawFrame(now) {
+            resize();
+
+            let openVal = 1.0;
+            if (!REDUCED_MOTION) {
+              if (!started) {
+                started = true;
+                openedAt = now + options.delayMs;
+              }
+              const elapsed = Math.max(0, now - openedAt);
+              const t = Math.min(1, elapsed / options.openDurationMs);
+              openVal = options.easeFn(t);
+            }
+
+            pointerSmooth.x += (pointerNorm.x - pointerSmooth.x) * 0.08;
+            pointerSmooth.y += (pointerNorm.y - pointerSmooth.y) * 0.08;
+
+            tearArray.fill(0);
+            for (let i = 0; i < tears.length && i < 18; i++) {
+              const tr = tears[i];
+              const prog = (now - tr.born) / tr.dur;
+              if (prog < 1.0) {
+                tearArray[i * 4 + 0] = tr.x;
+                tearArray[i * 4 + 1] = tr.y;
+                tearArray[i * 4 + 2] = tr.r;
+                tearArray[i * 4 + 3] = prog;
+              }
+            }
+
+            gl.uniform2f(loc.res, canvas.width, canvas.height);
+            gl.uniform1f(loc.time, REDUCED_MOTION ? 0.0 : now * 0.001);
+            gl.uniform1f(loc.open, openVal);
+            gl.uniform2f(loc.pointer, pointerSmooth.x, pointerSmooth.y);
+            gl.uniform2f(loc.cursor, cursorPos.x, cursorPos.y);
+            gl.uniform1f(loc.cursorActive, cursorActive && !REDUCED_MOTION ? 1.0 : 0.0);
+            gl.uniform4fv(loc.tears, tearArray);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+            if (!REDUCED_MOTION && visibleOnScreen) {
+              rafId = requestAnimationFrame(drawFrame);
+            } else {
+              rafId = null;
+            }
+          }
+
+          const obs = new IntersectionObserver(
+            (entries) => {
+              visibleOnScreen = entries[0].isIntersecting;
+              if (visibleOnScreen && !rafId) {
+                rafId = requestAnimationFrame(drawFrame);
+              } else if (!visibleOnScreen && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            },
+            { threshold: 0.01 }
+          );
+          obs.observe(canvas);
+          window.addEventListener("resize", () => {
+            if (visibleOnScreen && !rafId) rafId = requestAnimationFrame(drawFrame);
+          });
+        }
+
+        const heroHint = document.getElementById("hero-hint");
+        const hideHint = () => heroHint.classList.add("is-hidden");
+
+        Promise.all([
+          loadImage(IMAGES.courtyard),
+          loadImage(IMAGES.strength),
+          loadImage(IMAGES.hero),
+          loadImage(IMAGES.twilight)
+        ])
+          .then(([courtyardImg, strengthImg, sanctuaryDayImg, twilightImg]) => {
+            initTearCanvas(
+              document.getElementById("hero-canvas"),
+              0,
+              { top: courtyardImg, under: strengthImg },
+              {
+                delayMs: 350,
+                openDurationMs: 1500,
+                tearMs: 2800,
+                easeFn: quarticOutOvershoot,
+                onFirstMove: hideHint,
+                rippleLayer: document.getElementById("hero-ripples"),
+                lockBtn: document.getElementById("hero-tear-lock")
+              }
+            );
+
+            initTearCanvas(
+              document.getElementById("night-canvas"),
+              1,
+              { top: sanctuaryDayImg, under: twilightImg },
+              {
+                delayMs: 150,
+                openDurationMs: 1400,
+                tearMs: 3600,
+                easeFn: (t) => 1 - Math.pow(1 - t, 3),
+                onFirstMove: null,
+                rippleLayer: document.getElementById("night-ripples"),
+                lockBtn: document.getElementById("night-tear-lock")
+              }
+            );
+          })
+          .catch((err) => {
+            console.warn("WebGL textures unavailable, showing CSS fallback.", err);
+          });
+      })();
+    </script>
+  </body>
+</html>

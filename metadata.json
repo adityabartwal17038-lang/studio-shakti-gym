@@ -1,0 +1,6 @@
+{
+  "name": "STUDIO SHAKTI",
+  "description": "STUDIO SHAKTI – Premium Fitness Club & Wellness Sanctuary. Strength Within. Power Beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
